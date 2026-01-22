@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx megg context --json 2>/dev/null || echo '{}'",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.command // \"\"' | grep -qE '^git\\s+push|\\s+git\\s+push|&&\\s*git\\s+push|;\\s*git\\s+push' && { echo 'BLOCKED: git push is not allowed. Please ask the user to push manually.' >&2; exit 2; } || exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}
