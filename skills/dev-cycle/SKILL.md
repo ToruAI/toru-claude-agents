@@ -9,6 +9,7 @@ Orchestrated development workflow: Discovery → Planning → Review → Build
 
 ## Agent Roles
 
+- **Scout**: Codebase Explorer - explores before planning (haiku, fast, cheap)
 - **Bob**: Technical Builder - builds code, ensures quality
 - **Garry**: Chief of Staff - validates completion, checks alignment
 - **Arlo**: Pattern Whisperer - involved when data/analytics/numbers are part of the work
@@ -83,11 +84,30 @@ Ask these questions in order:
 ## Phase Flow
 
 ### Discovery Phase
-- Discuss requirements with Tako
+
+**1. Scout Exploration (for non-trivial tasks):**
+```
+Delegate to Scout: "Explore [area relevant to task].
+Find: where things live, how they work, existing patterns.
+Questions: [specific unknowns from Tako's description]"
+```
+
+Scout returns: What exists, how it works, options, unknowns.
+
+**2. Discovery Discussion:**
+- Review Scout's findings with Tako
 - Clarify edge cases
-- Understand context
-- Update session file with discoveries
-- **Exit**: "Ready to plan?"
+- Discuss options and tradeoffs
+- Make decisions on approach
+
+**3. Update session file with discoveries**
+
+**Exit**: "Ready to plan?"
+
+**Skip Scout when:**
+- Small/trivial task
+- You already know the codebase well
+- Tako says "just do it"
 
 ### Planning Phase
 - Create task list with phases

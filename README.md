@@ -23,7 +23,7 @@ cd toru-claude-settings
 | **luna** | Interaction Craftsperson & Design | inherit |
 | **maya** | Challenger Salesperson & Client Bridge | inherit |
 
-### Skills (9)
+### Skills (10)
 
 | Skill | Purpose |
 |-------|---------|
@@ -35,6 +35,7 @@ cd toru-claude-settings
 | **megg-learn** | Capture learnings to megg knowledge |
 | **megg-state** | Manage session state for cross-session handoff |
 | **openspec-workflow** | Specification-driven development |
+| **scout** | `/scout` - Quick codebase exploration via Scout agent |
 | **self-improvement** | Continuous workflow improvement |
 
 ### Documentation
