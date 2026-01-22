@@ -12,12 +12,13 @@ cd toru-claude-settings
 
 ## What's Included
 
-### Agents (5)
+### Agents (6)
 
 | Agent | Role | Model |
 |-------|------|-------|
 | **garry** | Chief of Staff & Strategic Director | opus |
 | **bob** | Technical Builder | sonnet |
+| **scout** | Codebase Explorer & Research Synthesizer | haiku |
 | **arlo** | Pattern Whisperer - data analysis | inherit |
 | **luna** | Interaction Craftsperson & Design | inherit |
 | **maya** | Challenger Salesperson & Client Bridge | inherit |
