@@ -22,7 +22,7 @@ cd toru-claude-settings
 | **luna** | Interaction Craftsperson & Design | inherit |
 | **maya** | Challenger Salesperson & Client Bridge | inherit |
 
-### Skills (8)
+### Skills (9)
 
 | Skill | Purpose |
 |-------|---------|
@@ -32,6 +32,7 @@ cd toru-claude-settings
 | **dev-cycle** | Development session workflow (discovery → plan → build) |
 | **finish-dev** | Close dev-cycle with review and commit |
 | **megg-learn** | Capture learnings to megg knowledge |
+| **megg-state** | Manage session state for cross-session handoff |
 | **openspec-workflow** | Specification-driven development |
 | **self-improvement** | Continuous workflow improvement |
 
