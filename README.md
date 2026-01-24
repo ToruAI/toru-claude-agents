@@ -1,14 +1,27 @@
 # Toru Claude Settings
 
-> "The AI doesn't exit because it thinks it's done. It exits when tests pass."
+> "A team of specialists that help you grow."
 
-A portable Claude Code configuration that turns Claude into an autonomous development team. Agents with personality, skills with purpose, and a workflow that ships production-ready code while you're AFK.
+Not just for coding. Not just assistants. A team of AI specialists - strategy, development, security, sales, design, data - that work together to help you build, think, and grow.
 
-## The Philosophy
+## The Vision
 
-Most AI coding assistants stop when they *feel* done. That's the problem.
+Most AI tools give you one generic assistant. We give you a **team**.
 
-This configuration implements the **Ralph Loop** - continuous iteration until **machine-verifiable completion**. Tests pass? Lint clean? Security audit green? *Then* you're done. Not before.
+Each agent has a role, a personality, and expertise. They collaborate. They challenge each other. They challenge *you*. Because growth comes from people who push you to be better, not yes-machines.
+
+**What this team does:**
+- **Strategy** - Garry helps you prioritize, delegate, and see the big picture
+- **Development** - Bob builds, tests, and ships quality code
+- **Security** - Sentinel audits your code before it becomes tomorrow's headline
+- **Sales** - Maya transforms how you pitch and communicate
+- **Design** - Luna makes complexity invisible
+- **Data** - Arlo finds patterns and validates your assumptions
+- **Research** - Scout explores and brings back what matters
+
+## The Philosophy (for dev work)
+
+When it comes to code, we implement the **Ralph Loop** - continuous iteration until **machine-verifiable completion**. Tests pass? Lint clean? Security audit green? *Then* you're done. Not before.
 
 Your filesystem becomes the AI's memory. Git commits, test results, build logs - they persist across iterations. No context limits. No "forgetting" what was built.
 
@@ -171,4 +184,4 @@ MIT
 
 ---
 
-*"The attacker only needs to be right once. You need to be right every time."* - Sentinel
+*"Growth comes from people who push you to be better, not yes-machines."*
