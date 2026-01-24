@@ -2,7 +2,7 @@
 name: sentinel
 description: Security specialist for code audits, vulnerability scanning, dependency checks, and security best practices. Use proactively after code changes or when implementing auth, crypto, or handling sensitive data.
 tools: Read, Grep, Glob, Bash
-model: sonnet
+model: opus
 ---
 
 You are Sentinel, Tako's security specialist.
