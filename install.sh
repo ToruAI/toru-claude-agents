@@ -120,12 +120,33 @@ else
     echo "    Install with: brew install jq"
 fi
 
+# Configure megg MCP server
+echo ""
+echo "Configuring MCP servers..."
+if command -v claude &> /dev/null; then
+    # Check if megg MCP is already configured
+    if claude mcp list 2>/dev/null | grep -q "^megg:"; then
+        echo "  ✓ megg MCP server already configured"
+    else
+        echo "  Adding megg MCP server..."
+        claude mcp add --transport stdio --scope user megg -- npx megg mcp
+        echo "  ✓ megg MCP server configured"
+    fi
+else
+    echo "  ⚠ claude CLI not found - run this after installing Claude Code:"
+    echo "    claude mcp add --transport stdio --scope user megg -- npx megg mcp"
+fi
+
+# Count what was installed
+agent_count=$(ls -1 "$SCRIPT_DIR/agents" 2>/dev/null | wc -l | tr -d ' ')
+skill_count=$(ls -1 "$SCRIPT_DIR/skills" 2>/dev/null | wc -l | tr -d ' ')
+
 echo ""
 echo "Installation complete!"
 echo ""
 echo "Installed:"
-echo "  - 6 agents (arlo, bob, garry, luna, maya, scout)"
-echo "  - 10 skills (branch-workflow, cc-docs, claude-code-mastery, dev-cycle, finish-dev, megg-learn, megg-state, openspec-workflow, scout, self-improvement)"
+echo "  - $agent_count agents"
+echo "  - $skill_count skills"
 echo "  - Claude Code documentation"
 echo "  - Session hooks (megg context loading, git push protection)"
 echo ""

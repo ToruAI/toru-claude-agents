@@ -130,9 +130,23 @@ cd toru-claude-settings
 ### Dependencies
 
 - **megg** - Memory system for AI agents (`npm i -g megg`)
-- **jq** - JSON processor for hooks
+- **jq** - JSON processor for hooks (`brew install jq`)
 
 The installer handles megg automatically.
+
+### What the Installer Does
+
+1. Symlinks agents, skills, docs to `~/.claude/`
+2. Copies config files (CLAUDE.md, settings.json)
+3. Installs megg globally if missing
+4. **Configures megg MCP server** - this is required for skills like `/dev-cycle`, `/megg-learn`, `/megg-state` to work
+
+The MCP server gives Claude access to megg tools (`mcp__megg__context`, `mcp__megg__learn`, etc.). Without it, megg-dependent skills won't function.
+
+If you need to add it manually:
+```bash
+claude mcp add --transport stdio --scope user megg -- npx megg mcp
+```
 
 ## Structure
 
@@ -149,6 +163,7 @@ toru-claude-settings/
 ├── templates/
 │   └── my-projects/  # Template for personal project map
 ├── install.sh
+├── update.sh
 └── uninstall.sh
 ```
 
@@ -163,7 +178,7 @@ Built-in safety rails:
 
 The installer symlinks agents, skills, and docs into `~/.claude/`. Config files are copied to allow local modifications.
 
-Updates are instant: `git pull` and you're current.
+Updates are instant: `./update.sh` pulls changes, cleans stale symlinks, and adds new items.
 
 ## The Rules
 
