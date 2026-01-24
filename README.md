@@ -1,6 +1,110 @@
-# toru-claude-settings
+# Claude Settings
 
-Portable Claude Code configuration with agents, skills, and documentation.
+> "The AI doesn't exit because it thinks it's done. It exits when tests pass."
+
+A portable Claude Code configuration that turns Claude into an autonomous development team. Agents with personality, skills with purpose, and a workflow that ships production-ready code while you're AFK.
+
+## The Philosophy
+
+Most AI coding assistants stop when they *feel* done. That's the problem.
+
+This configuration implements the **Ralph Loop** - continuous iteration until **machine-verifiable completion**. Tests pass? Lint clean? Security audit green? *Then* you're done. Not before.
+
+Your filesystem becomes the AI's memory. Git commits, test results, build logs - they persist across iterations. No context limits. No "forgetting" what was built.
+
+## The Team
+
+Seven agents, each with a role and personality. They collaborate, challenge each other, and ship quality code.
+
+| Agent | Role | Personality | Model |
+|-------|------|-------------|-------|
+| **Garry** | Chief of Staff | Strategic, delegates well, sees the big picture | Opus |
+| **Bob** | Technical Builder | Pragmatic, builds elegant systems, ships quality | Sonnet |
+| **Sentinel** | Security Specialist | Paranoid veteran, dark humor, zero tolerance for security theater | Opus |
+| **Scout** | Codebase Explorer | Fast, thorough, read-only reconnaissance | Haiku |
+| **Arlo** | Pattern Whisperer | Sees patterns in chaos, validates with data | Inherit |
+| **Luna** | Design Systems Architect | Makes complexity invisible through elegant design | Inherit |
+| **Maya** | Challenger Salesperson | Transforms client thinking, leads external communication | Inherit |
+
+### Sentinel
+
+*"Let's see what horrors await..."*
+
+The security guy who's seen too many breaches. Reads CVE reports for fun. Thinks like an attacker because he's been on both sides.
+
+- Finds secrets in code before they hit production
+- Catches injection vectors ("because it's 2026 and we're still doing SQL injection")
+- Audits dependencies for known vulnerabilities
+- Respects good code when he sees it (rare, but he'll say so)
+
+## The Dev Workflow
+
+A complete development lifecycle, from idea to production-ready code.
+
+```
+/dev-cycle      →  Start or resume development session
+/dev-qa         →  Run tests, lint, types, build
+/dev-security   →  Sentinel security audit
+/dev-rc         →  Release candidate - final gate before merge
+/dev-finish     →  Commit, PR, capture learnings, archive
+/dev-full-auto  →  The beast: spec in, production software out
+```
+
+### dev-full-auto: The Ralph Loop in Action
+
+Give Claude a spec. Walk away. Come back to working software.
+
+```
+┌─────────────────────────────────────────────┐
+│                                             │
+│  ┌─────────┐    ┌─────────┐    ┌─────────┐ │
+│  │  Build  │───▶│  Check  │───▶│  Pass?  │ │
+│  └─────────┘    └─────────┘    └────┬────┘ │
+│       ▲                             │      │
+│       │            No               │      │
+│       └─────────────────────────────┘      │
+│                                     │ Yes  │
+│                              ┌──────▼────┐ │
+│                              │   DONE    │ │
+│                              └───────────┘ │
+└─────────────────────────────────────────────┘
+```
+
+**Exit conditions are objective:**
+- Tests pass (exit code 0)
+- Lint clean (exit code 0)
+- Build works (exit code 0)
+- Security audit clean (0 CRITICAL, 0 HIGH)
+
+**The workflow:**
+1. Garry plans the architecture
+2. Bob builds iteratively, writes tests
+3. If tests fail → Bob fixes → repeat
+4. Sentinel audits security
+5. If issues found → Bob fixes → re-audit
+6. Documentation written
+7. Ready for your review
+
+**If truly blocked:** Claude sends you a Telegram, documents the blocker, and waits. No garbage shipped just to finish.
+
+## All Skills
+
+| Skill | Purpose |
+|-------|---------|
+| **dev-cycle** | Start/resume development sessions |
+| **dev-qa** | Quality checks: tests, lint, types, build |
+| **dev-security** | Sentinel-based security audits |
+| **dev-rc** | Release candidate gate - final checks before merge |
+| **dev-finish** | Close session: review, commit, PR, learnings |
+| **dev-full-auto** | Autonomous mode with Ralph Loop |
+| **branch-workflow** | Git branch conventions for autonomous work |
+| **scout** | Quick codebase exploration |
+| **megg-learn** | Capture learnings to knowledge base |
+| **megg-state** | Session state for cross-session handoff |
+| **openspec-workflow** | Specification-driven development |
+| **cc-docs** | Access Claude Code documentation |
+| **claude-code-mastery** | Build agents, skills, hooks, MCP |
+| **self-improvement** | Continuous workflow improvement |
 
 ## Quick Install
 
@@ -10,87 +114,50 @@ cd toru-claude-settings
 ./install.sh
 ```
 
-## What's Included
-
-### Agents (6)
-
-| Agent | Role | Model |
-|-------|------|-------|
-| **garry** | Chief of Staff & Strategic Director | opus |
-| **bob** | Technical Builder | sonnet |
-| **scout** | Codebase Explorer & Research Synthesizer | haiku |
-| **arlo** | Pattern Whisperer - data analysis | inherit |
-| **luna** | Interaction Craftsperson & Design | inherit |
-| **maya** | Challenger Salesperson & Client Bridge | inherit |
-
-### Skills (10)
-
-| Skill | Purpose |
-|-------|---------|
-| **branch-workflow** | Git branch conventions for autonomous work |
-| **cc-docs** | Access Claude Code documentation |
-| **claude-code-mastery** | Build agents, skills, hooks, MCP servers |
-| **dev-cycle** | Development session workflow (discovery → plan → build) |
-| **finish-dev** | Close dev-cycle with review and commit |
-| **megg-learn** | Capture learnings to megg knowledge |
-| **megg-state** | Manage session state for cross-session handoff |
-| **openspec-workflow** | Specification-driven development |
-| **scout** | `/scout` - Quick codebase exploration via Scout agent |
-| **self-improvement** | Continuous workflow improvement |
-
-### Documentation
-
-Full Claude Code documentation scraped from https://code.claude.com/docs/en
-
-### Hooks
-
-- **SessionStart**: Auto-load megg context on every session
-- **PreToolUse**: Block accidental `git push` (must be done manually)
-
-## Dependencies
+### Dependencies
 
 - **megg** - Memory system for AI agents (`npm i -g megg`)
-- **jq** - JSON processor for hooks (`brew install jq`)
+- **jq** - JSON processor for hooks
 
-The installer will install megg automatically if not present.
+The installer handles megg automatically.
 
 ## Structure
 
 ```
 toru-claude-settings/
-├── agents/           # 5 AI agents
-├── skills/           # 8 skills
+├── agents/           # 7 AI agents with personalities
+├── skills/           # 14 skills for different workflows
 ├── docs/             # Claude Code documentation
-│   ├── claude-code/  # Full docs by section
-│   └── claude-code-ai-docs.md  # AI-readable summary
-├── scripts/
-│   └── scrape_claude_code_docs.py  # Update docs
 ├── config/
 │   ├── CLAUDE.md     # Global instructions
 │   └── settings.json # Hooks configuration
+├── scripts/
+│   └── scrape_claude_code_docs.py
 ├── templates/
 │   └── my-projects/  # Template for personal project map
 ├── install.sh
-├── uninstall.sh
-└── README.md
+└── uninstall.sh
 ```
 
-## Post-Install
+## Hooks
 
-### Customize my-projects (optional)
+Built-in safety rails:
 
-```bash
-cp -r templates/my-projects ~/.claude/skills/my-projects
-# Edit ~/.claude/skills/my-projects/SKILL.md with your paths
-```
+- **SessionStart**: Auto-load megg context on every session
+- **PreToolUse**: Block accidental `git push` (you push when ready)
 
-### Update Documentation
+## How It Works
 
-```bash
-cd ~/.claude
-uv venv && uv pip install requests beautifulsoup4 html2text
-python3 scripts/scrape_claude_code_docs.py
-```
+The installer symlinks agents, skills, and docs into `~/.claude/`. Config files are copied to allow local modifications.
+
+Updates are instant: `git pull` and you're current.
+
+## The Rules
+
+1. **Commits are local** - Claude commits on branches, you push
+2. **Quality over speed** - won't ship garbage just to finish
+3. **Machine-verifiable** - objective completion, not "feels done"
+4. **External state is memory** - git, tests, filesystem persist
 
 ## Uninstall
 
@@ -98,14 +165,10 @@ python3 scripts/scrape_claude_code_docs.py
 ./uninstall.sh
 ```
 
-This removes symlinks but leaves CLAUDE.md and settings.json (restore from .backup files if needed).
-
-## How It Works
-
-The installer symlinks agents, skills, docs, and scripts into `~/.claude/`. Config files (CLAUDE.md, settings.json) are copied to allow local modifications.
-
-Updates to this repo are reflected immediately for symlinked content. Just `git pull` and you're updated.
-
 ## License
 
 MIT
+
+---
+
+*"The attacker only needs to be right once. You need to be right every time."* - Sentinel
