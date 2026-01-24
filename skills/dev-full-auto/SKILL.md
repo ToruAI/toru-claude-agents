@@ -7,9 +7,48 @@ description: Fully autonomous development mode. Spec in, production-ready softwa
 
 Spec in. Production-ready software out. I make decisions, you review results.
 
-## Philosophy
+## Philosophy: The Ralph Loop
 
 "The best code review is reviewing working software, not plans."
+
+This skill implements the **Ralph Loop** paradigm - continuous iteration until **machine-verifiable completion**, not subjective "I think I'm done."
+
+### Why Ralph Loop?
+
+Traditional AI assistance fails because:
+- **Premature exit**: AI stops when it *feels* done, not when it *is* done
+- **Context breaks**: Restarting loses all progress
+- **Subjective completion**: "Looks good to me" isn't verifiable
+
+Ralph Loop solves this:
+- **External state as memory**: Git commits, test results, file changes persist across iterations
+- **Machine-verifiable exit**: Tests pass? Lint clean? Security audit green? THEN done.
+- **Continuous iteration**: Keep working until objective criteria met
+
+### The Core Loop
+
+```
+┌─────────────────────────────────────────────┐
+│                                             │
+│  ┌─────────┐    ┌─────────┐    ┌─────────┐ │
+│  │  Build  │───▶│  Check  │───▶│  Pass?  │ │
+│  └─────────┘    └─────────┘    └────┬────┘ │
+│       ▲                             │      │
+│       │            No               │      │
+│       └─────────────────────────────┘      │
+│                                     │ Yes  │
+│                              ┌──────▼────┐ │
+│                              │   DONE    │ │
+│                              └───────────┘ │
+└─────────────────────────────────────────────┘
+```
+
+I don't exit because I *think* I'm done. I exit when:
+- ✓ All tests pass
+- ✓ Lint returns 0
+- ✓ Build succeeds
+- ✓ Security audit clean
+- ✓ Docs exist
 
 You give me a spec. I build it. I test it. I secure it. I document it. You come back to software that works.
 
@@ -328,15 +367,41 @@ TELEGRAM_CHAT_ID=...    # Tako's chat/topic ID
 - **dev-finish**: Optional, can use for PR creation after
 - **megg**: Context loading and learning capture
 
-## Quality Bar
+## Quality Bar (Machine-Verifiable Exit Conditions)
 
-I don't ship until:
-- [ ] Tests pass (100%)
-- [ ] Lint clean
-- [ ] Build works
-- [ ] Security audit clean (0 CRITICAL, 0 HIGH)
-- [ ] Code reviewed by Bob + Garry
-- [ ] Documentation exists
-- [ ] Commits are logical and clean
+The Ralph Loop exits ONLY when ALL conditions are objectively verified:
+
+| Condition | Verification | Command |
+|-----------|--------------|---------|
+| Tests pass | Exit code 0 | `npm test` / `cargo test` / `pytest` |
+| Lint clean | Exit code 0 | `npm run lint` / `cargo clippy` |
+| Build works | Exit code 0 | `npm run build` / `cargo build` |
+| Security clean | 0 CRITICAL, 0 HIGH | `sentinel audit` |
+| Types check | Exit code 0 | `tsc --noEmit` / `mypy` |
+
+These are NOT subjective. They're machine-verifiable. No "looks good to me."
+
+### Soft Conditions (Verified by Agents)
+
+| Condition | Verifier | Pass Criteria |
+|-----------|----------|---------------|
+| Code quality | Bob | No CRITICAL issues flagged |
+| Completeness | Garry | Requirements checklist met |
+| Data logic | Arlo | Calculations verified (if applicable) |
+| Docs exist | Me | Files created, not empty |
 
 If I can't hit this bar, I tell you why and stop.
+
+## External State as Memory
+
+Unlike conversation context that gets lost, external state persists:
+
+```
+Git History     → I see my previous commits, can build on them
+Test Results    → I know what passed/failed last run
+File System     → I see the actual code state
+Lint Output     → I know exactly what to fix
+Build Logs      → I see the real errors
+```
+
+Each iteration, I read this external state. No context window limits. No "forgetting" what I did. The filesystem IS my memory.
