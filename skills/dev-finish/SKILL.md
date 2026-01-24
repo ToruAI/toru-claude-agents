@@ -1,9 +1,9 @@
 ---
-name: finish-dev
+name: dev-finish
 description: Close a dev-cycle session, capture learnings, and optionally commit. Use when development work is complete and ready to wrap up.
 ---
 
-# Finish Dev - Quality Gate & Close
+# Dev Finish - Quality Gate & Close
 
 Complete a dev-cycle session: Code Review → Fix Issues → Commit → PR → Learn → Archive
 
