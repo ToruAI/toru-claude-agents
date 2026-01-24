@@ -1,197 +1,130 @@
 # Toru Claude Settings
 
-> "A team of specialists that help you grow."
+> A team of AI specialists for [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
 
-Not just for coding. Not just assistants. A team of AI specialists - strategy, development, security, sales, design, data - that work together to help you build, think, and grow.
+**What is this?** A configuration package that gives Claude Code a team of specialized agents, development workflows, and a memory system. Instead of one generic assistant, you get specialists that collaborate, challenge each other, and ship quality work.
 
-## The Vision
+**Who made this?** [ToruAI](https://toruai.com) - we build AI systems that think ahead. This is how we work with Claude Code internally, now open source.
 
-Most AI tools give you one generic assistant. We give you a **team**.
+## Quick Start
 
-Each agent has a role, a personality, and expertise. They collaborate. They challenge each other. They challenge *you*. Because growth comes from people who push you to be better, not yes-machines.
+```bash
+# Requires: Claude Code installed, Node.js 18+
+git clone https://github.com/toruai/toru-claude-settings.git
+cd toru-claude-settings
+./install.sh
+```
 
-**What this team does:**
-- **Strategy** - Garry helps you prioritize, delegate, and see the big picture
-- **Development** - Bob builds, tests, and ships quality code
-- **Security** - Sentinel audits your code before it becomes tomorrow's headline
-- **Sales** - Maya transforms how you pitch and communicate
-- **Design** - Luna makes complexity invisible
-- **Data** - Arlo finds patterns and validates your assumptions
-- **Research** - Scout explores and brings back what matters
+**Try it now** - open Claude Code in any project and type:
+```
+/scout what does this codebase do?
+```
 
-## The Philosophy (for dev work)
+Scout will explore and report back. That's your first agent working for you.
 
-When it comes to code, we implement the **Ralph Loop** - continuous iteration until **machine-verifiable completion**. Tests pass? Lint clean? Security audit green? *Then* you're done. Not before.
+**Start a dev session:**
+```
+/dev-cycle implement user authentication
+```
 
-Your filesystem becomes the AI's memory. Git commits, test results, build logs - they persist across iterations. No context limits. No "forgetting" what was built.
+Garry plans, Bob builds, Sentinel audits security. The workflow handles iteration until tests pass.
 
 ## The Team
 
-Seven agents, each with a role and personality. They collaborate, challenge each other, and ship quality code.
+Seven agents, each with a role. Claude Code spawns them as subagents when needed.
 
-| Agent | Role | Personality | Model |
-|-------|------|-------------|-------|
-| **Garry** | Chief of Staff | Strategic, delegates well, sees the big picture | Opus |
-| **Bob** | Technical Builder | Pragmatic, builds elegant systems, ships quality | Sonnet |
-| **Sentinel** | Security Specialist | Paranoid veteran, dark humor, zero tolerance for security theater | Opus |
-| **Scout** | Codebase Explorer | Fast, thorough, read-only reconnaissance | Haiku |
-| **Arlo** | Pattern Whisperer | Sees patterns in chaos, validates with data | Inherit |
-| **Luna** | Design Systems Architect | Makes complexity invisible through elegant design | Inherit |
-| **Maya** | Challenger Salesperson | Transforms client thinking, leads external communication | Inherit |
+| Agent | Role | What They Do | Model |
+|-------|------|--------------|-------|
+| **Garry** | Chief of Staff | Plans, delegates, sees the big picture | Opus (smartest, slowest) |
+| **Bob** | Technical Builder | Writes code, fixes bugs, ships quality | Sonnet (balanced) |
+| **Sentinel** | Security Specialist | Audits for vulnerabilities, zero BS | Opus |
+| **Scout** | Codebase Explorer | Fast reconnaissance, answers questions | Haiku (fastest, cheapest) |
+| **Arlo** | Pattern Whisperer | Finds patterns in data, validates assumptions | Inherit (uses current) |
+| **Luna** | Design Architect | Makes complexity invisible | Inherit |
+| **Maya** | Challenger Salesperson | Client communication, transforms thinking | Inherit |
 
-### Sentinel
-
-*"Let's see what horrors await..."*
-
-The security guy who's seen too many breaches. Reads CVE reports for fun. Thinks like an attacker because he's been on both sides.
-
-- Finds secrets in code before they hit production
-- Catches injection vectors ("because it's 2026 and we're still doing SQL injection")
-- Audits dependencies for known vulnerabilities
-- Respects good code when he sees it (rare, but he'll say so)
+**How to use agents:**
+- **Automatic**: Skills like `/dev-cycle` delegate to agents internally
+- **Direct**: Ask Claude "have Bob review this code" or "let Sentinel audit security"
+- **Explicit**: Use the Task tool with `subagent_type: "bob"` (for advanced users)
 
 ## The Dev Workflow
-
-A complete development lifecycle, from idea to production-ready code.
 
 ```
 /dev-cycle      →  Start or resume development session
 /dev-qa         →  Run tests, lint, types, build
 /dev-security   →  Sentinel security audit
 /dev-rc         →  Release candidate - final gate before merge
-/dev-finish     →  Commit, PR, capture learnings, archive
-/dev-full-auto  →  The beast: spec in, production software out
+/dev-finish     →  Commit, PR, capture learnings
 ```
 
-### dev-full-auto: The Ralph Loop in Action
-
-Give Claude a spec. Walk away. Come back to working software.
-
-```
-┌─────────────────────────────────────────────┐
-│                                             │
-│  ┌─────────┐    ┌─────────┐    ┌─────────┐ │
-│  │  Build  │───▶│  Check  │───▶│  Pass?  │ │
-│  └─────────┘    └─────────┘    └────┬────┘ │
-│       ▲                             │      │
-│       │            No               │      │
-│       └─────────────────────────────┘      │
-│                                     │ Yes  │
-│                              ┌──────▼────┐ │
-│                              │   DONE    │ │
-│                              └───────────┘ │
-└─────────────────────────────────────────────┘
-```
-
-**Exit conditions are objective:**
-- Tests pass (exit code 0)
-- Lint clean (exit code 0)
-- Build works (exit code 0)
-- Security audit clean (0 CRITICAL, 0 HIGH)
-
-**The workflow:**
-1. Garry plans the architecture
-2. Bob builds iteratively, writes tests
-3. If tests fail → Bob fixes → repeat
-4. Sentinel audits security
-5. If issues found → Bob fixes → re-audit
-6. Documentation written
-7. Ready for your review
-
-**If truly blocked:** Claude sends you a Telegram, documents the blocker, and waits. No garbage shipped just to finish.
+**The loop**: Build → Check → Pass? → Done. If not, fix and repeat. Exit conditions are objective (tests pass, lint clean, security audit green) - not "feels done."
 
 ## All Skills
 
-| Skill | Purpose |
-|-------|---------|
-| **dev-cycle** | Start/resume development sessions |
-| **dev-qa** | Quality checks: tests, lint, types, build |
-| **dev-security** | Sentinel-based security audits |
-| **dev-rc** | Release candidate gate - final checks before merge |
-| **dev-finish** | Close session: review, commit, PR, learnings |
-| **dev-full-auto** | Autonomous mode with Ralph Loop |
-| **branch-workflow** | Git branch conventions for autonomous work |
-| **scout** | Quick codebase exploration |
-| **megg-learn** | Capture learnings to knowledge base |
-| **megg-state** | Session state for cross-session handoff |
-| **openspec-workflow** | Specification-driven development |
-| **cc-docs** | Access Claude Code documentation |
-| **claude-code-mastery** | Build agents, skills, hooks, MCP |
-| **self-improvement** | Continuous workflow improvement |
+| Skill | What It Does |
+|-------|--------------|
+| `/dev-cycle` | Start/resume dev sessions with planning and iteration |
+| `/dev-qa` | Run tests, lint, type checks, build verification |
+| `/dev-security` | Security audit with Sentinel |
+| `/dev-rc` | Release candidate checks before merge |
+| `/dev-finish` | Close session: commit, PR, capture learnings |
+| `/scout` | Quick codebase exploration and research |
+| `/branch-workflow` | Git branch conventions for autonomous work |
+| `/megg-learn` | Capture learnings to knowledge base |
+| `/megg-state` | Session state for cross-session handoff |
+| `/openspec-workflow` | Specification-driven development |
+| `/cc-docs` | Access Claude Code documentation |
+| `/claude-code-mastery` | Learn to build agents, skills, hooks |
+| `/self-improvement` | Reflect and improve workflows |
 
-## Quick Install
+## Requirements
 
-```bash
-git clone https://github.com/toruai/toru-claude-settings.git
-cd toru-claude-settings
-./install.sh
-```
+- **Claude Code** - [Install first](https://docs.anthropic.com/en/docs/claude-code)
+- **Node.js 18+** - for megg memory system
+- **jq** (optional) - for git push protection hook (`brew install jq`)
 
-### Dependencies
-
-- **megg** - Memory system for AI agents (`npm i -g megg`)
-- **jq** - JSON processor for hooks (`brew install jq`)
-
-The installer handles megg automatically.
-
-### What the Installer Does
+## What the Installer Does
 
 1. Symlinks agents, skills, docs to `~/.claude/`
-2. Copies config files (CLAUDE.md, settings.json)
-3. Installs megg globally if missing
-4. **Configures megg MCP server** - this is required for skills like `/dev-cycle`, `/megg-learn`, `/megg-state` to work
+2. Copies config files (settings.json with hooks)
+3. Installs [megg](https://github.com/toruai/megg) - memory system for agents
+4. Configures megg MCP server - required for `/dev-cycle`, `/megg-*` skills
 
-The MCP server gives Claude access to megg tools (`mcp__megg__context`, `mcp__megg__learn`, etc.). Without it, megg-dependent skills won't function.
-
-If you need to add it manually:
+If megg MCP fails to configure automatically:
 ```bash
 claude mcp add --transport stdio --scope user megg -- npx megg mcp
 ```
 
-## Structure
-
-```
-toru-claude-settings/
-├── agents/           # 7 AI agents with personalities
-├── skills/           # 14 skills for different workflows
-├── docs/             # Claude Code documentation
-├── config/
-│   ├── CLAUDE.md     # Global instructions
-│   └── settings.json # Hooks configuration
-├── scripts/
-│   └── scrape_claude_code_docs.py
-├── templates/
-│   └── my-projects/  # Template for personal project map
-├── install.sh
-├── update.sh
-└── uninstall.sh
-```
-
-## Hooks
-
-Built-in safety rails:
-
-- **SessionStart**: Auto-load megg context on every session
-- **PreToolUse**: Block accidental `git push` (you push when ready)
-
 ## How It Works
 
-The installer symlinks agents, skills, and docs into `~/.claude/`. Config files are copied to allow local modifications.
+The installer symlinks into `~/.claude/`. Your local copy stays intact - update with:
 
-Updates are instant: `./update.sh` pulls changes, cleans stale symlinks, and adds new items.
+```bash
+./update.sh  # pulls changes, cleans stale symlinks, adds new items
+```
 
-## The Rules
+**Hooks** (in settings.json):
+- **SessionStart**: Auto-loads megg context every session
+- **PreToolUse**: Blocks accidental `git push` - you push when ready
 
-1. **Commits are local** - Claude commits on branches, you push
-2. **Quality over speed** - won't ship garbage just to finish
-3. **Machine-verifiable** - objective completion, not "feels done"
-4. **External state is memory** - git, tests, filesystem persist
+## The Philosophy
+
+**Ralph Loop**: Continuous iteration until machine-verifiable completion. Tests pass? Lint clean? Security green? Then you're done. The filesystem is AI memory - git commits, test results, build logs persist across sessions.
+
+**Why agents?** One generic assistant optimizes for "helpful." Specialists optimize for their domain. Sentinel doesn't care about your feelings - he cares about your attack surface. Bob doesn't over-engineer - he ships. Garry delegates because he sees the whole board.
 
 ## Uninstall
 
 ```bash
-./uninstall.sh
+./uninstall.sh  # removes symlinks, keeps your modifications
 ```
+
+## Documentation
+
+- **[Getting Started](docs/guides/GETTING-STARTED.md)** - First 15 minutes walkthrough
+- **[Concepts](docs/guides/CONCEPTS.md)** - Agents, skills, megg, MCP explained
+- **[Troubleshooting](docs/guides/TROUBLESHOOTING.md)** - Common issues and fixes
 
 ## License
 
@@ -199,4 +132,4 @@ MIT
 
 ---
 
-*"Growth comes from people who push you to be better, not yes-machines."*
+Built by [ToruAI](https://toruai.com) | [Report issues](https://github.com/toruai/toru-claude-settings/issues)
