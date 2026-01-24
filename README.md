@@ -1,4 +1,4 @@
-# Claude Settings
+# Toru Claude Settings
 
 > "The AI doesn't exit because it thinks it's done. It exits when tests pass."
 
