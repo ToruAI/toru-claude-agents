@@ -2,9 +2,23 @@
 
 > A team of AI specialists for [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
 
-**What is this?** A configuration package that gives Claude Code a team of specialized agents, development workflows, and a memory system. Instead of one generic assistant, you get specialists that collaborate, challenge each other, and ship quality work.
+**What is this?** A configuration package that gives Claude Code a team of specialized agents, development workflows, and a memory system.
 
 **Who made this?** [ToruAI](https://toruai.com). This is how we work with Claude Code internally, now open source.
+
+## The Vision
+
+Most AI tools give you one generic assistant. We give you a **team**.
+
+Each agent has a role, a personality, and expertise. They collaborate. They challenge each other. They challenge *you*. Growth comes from people who push you to be better, not yes-machines.
+
+- **Strategy** - Garry prioritizes, delegates, sees the big picture
+- **Development** - Bob builds, tests, ships quality code
+- **Security** - Sentinel audits before it becomes tomorrow's headline
+- **Sales** - Maya transforms how you pitch and communicate
+- **Design** - Luna makes complexity invisible
+- **Data** - Arlo finds patterns, validates assumptions
+- **Research** - Scout explores, brings back what matters
 
 ## Quick Start
 
