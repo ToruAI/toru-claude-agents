@@ -1,5 +1,10 @@
 # Toru Claude Agents
 
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-Compatible-blue)](https://docs.anthropic.com/en/docs/claude-code)
+[![Agents](https://img.shields.io/badge/Agents-7-green)](#the-team)
+[![Skills](https://img.shields.io/badge/Skills-14-orange)](#all-skills)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 > A team of AI specialists for [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
 
 **What is this?** A configuration package that gives Claude Code a team of specialized agents, development workflows, and a memory system.
