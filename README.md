@@ -31,7 +31,9 @@ Each agent has a role, a personality, and expertise. They collaborate. They chal
 # Requires: Claude Code installed, Node.js 20+
 git clone https://github.com/toruai/toru-claude-agents.git
 cd toru-claude-agents
-./install.sh
+./install.sh              # Global install to ~/.claude/
+./install.sh --local      # Local install to ./.claude/ (current project only)
+./install.sh --dry-run    # Preview what will happen
 ```
 
 **Try it now** - open Claude Code in any project and type:
@@ -121,7 +123,7 @@ claude mcp add --transport stdio --scope user megg -- npx megg mcp
 
 ## How It Works
 
-The installer symlinks into `~/.claude/`. Your local copy stays intact - update with:
+The installer symlinks into `~/.claude/` (or `./.claude/` with `--local`). A timestamped backup is created before any changes. Your local repo stays intact - update with:
 
 ```bash
 ./update.sh  # pulls changes, cleans stale symlinks, adds new items
@@ -140,7 +142,9 @@ The installer symlinks into `~/.claude/`. Your local copy stays intact - update 
 ## Uninstall
 
 ```bash
-./uninstall.sh  # removes symlinks, keeps your modifications
+./uninstall.sh              # Remove symlinks, keep your modifications
+./uninstall.sh --restore    # Remove and restore previous state from backup
+./uninstall.sh --list-backups  # See available backups
 ```
 
 ## Documentation
