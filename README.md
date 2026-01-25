@@ -1,4 +1,4 @@
-# Toru Claude Settings
+# Toru Claude Agents
 
 > A team of AI specialists for [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
 
@@ -24,8 +24,8 @@ Each agent has a role, a personality, and expertise. They collaborate. They chal
 
 ```bash
 # Requires: Claude Code installed, Node.js 20+
-git clone https://github.com/toruai/toru-claude-settings.git
-cd toru-claude-settings
+git clone https://github.com/toruai/toru-claude-agents.git
+cd toru-claude-agents
 ./install.sh
 ```
 
@@ -150,4 +150,4 @@ MIT
 
 ---
 
-Built by [ToruAI](https://toruai.com) | [Report issues](https://github.com/toruai/toru-claude-settings/issues)
+Built by [ToruAI](https://toruai.com) | [Report issues](https://github.com/toruai/toru-claude-agents/issues)

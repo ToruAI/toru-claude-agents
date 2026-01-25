@@ -1,13 +1,13 @@
 #!/bin/bash
 set -e
 
-# toru-claude-settings installer
+# toru-claude-agents installer
 # Symlinks agents, skills, docs to ~/.claude/
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE_DIR="$HOME/.claude"
 
-echo "Installing toru-claude-settings..."
+echo "Installing toru-claude-agents..."
 echo "Source: $SCRIPT_DIR"
 echo "Target: $CLAUDE_DIR"
 echo ""

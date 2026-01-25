@@ -54,12 +54,12 @@ ls ~/.claude/skills/
 **Check:**
 ```bash
 ls -la ~/.claude/agents/
-# Should show symlinks pointing to toru-claude-settings/agents/
+# Should show symlinks pointing to toru-claude-agents/agents/
 ```
 
 **Reinstall:**
 ```bash
-cd /path/to/toru-claude-settings
+cd /path/to/toru-claude-agents
 ./install.sh
 ```
 
@@ -176,7 +176,7 @@ Or manually edit `.megg/knowledge.md` to remove stale entries.
 
 **Force reinstall:**
 ```bash
-cd /path/to/toru-claude-settings
+cd /path/to/toru-claude-agents
 ./uninstall.sh
 ./install.sh
 ```
@@ -206,7 +206,7 @@ Debug the megg MCP connection
 ```
 
 **Report bugs:**
-https://github.com/toruai/toru-claude-settings/issues
+https://github.com/toruai/toru-claude-agents/issues
 
 Include:
 - Your OS and Node.js version

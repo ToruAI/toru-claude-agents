@@ -38,4 +38,4 @@ To refresh documentation from the official source:
 cd ~/.claude/docs && python3 ../scripts/scrape_claude_code_docs.py
 ```
 
-Or reinstall from the toru-claude-settings repo.
+Or reinstall from the toru-claude-agents repo.

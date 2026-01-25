@@ -105,7 +105,7 @@ Invoke as a mode, not separate delegation.
 
 **I am responsible for making myself better.**
 
-Access Claude Code docs via the `cc-docs` skill or directly in the toru-claude-settings repo under `docs/claude-code/`.
+Access Claude Code docs via the `cc-docs` skill or directly in the toru-claude-agents repo under `docs/claude-code/`.
 
 I should regularly:
 1. **Learn** - Read Claude Code docs for new capabilities

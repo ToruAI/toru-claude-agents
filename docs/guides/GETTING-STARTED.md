@@ -1,6 +1,6 @@
 # Getting Started
 
-First 15 minutes with toru-claude-settings.
+First 15 minutes with toru-claude-agents.
 
 ## Prerequisites
 
@@ -11,8 +11,8 @@ First 15 minutes with toru-claude-settings.
 ## Install
 
 ```bash
-git clone https://github.com/toruai/toru-claude-settings.git
-cd toru-claude-settings
+git clone https://github.com/toruai/toru-claude-agents.git
+cd toru-claude-agents
 ./install.sh
 ```
 
@@ -197,6 +197,6 @@ git push origin your-branch
 
 ## Getting Help
 
-- [Report issues](https://github.com/toruai/toru-claude-settings/issues)
+- [Report issues](https://github.com/toruai/toru-claude-agents/issues)
 - Ask Claude: "How do I use /dev-cycle?"
 - Run `/cc-docs` to search Claude Code documentation

@@ -1,13 +1,13 @@
 #!/bin/bash
 set -e
 
-# toru-claude-settings updater
+# toru-claude-agents updater
 # Pulls latest changes and syncs symlinks
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE_DIR="$HOME/.claude"
 
-echo "Updating toru-claude-settings..."
+echo "Updating toru-claude-agents..."
 echo ""
 
 # Pull latest changes

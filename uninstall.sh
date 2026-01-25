@@ -1,13 +1,13 @@
 #!/bin/bash
 set -e
 
-# toru-claude-settings uninstaller
+# toru-claude-agents uninstaller
 # Removes symlinks created by install.sh
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE_DIR="$HOME/.claude"
 
-echo "Uninstalling toru-claude-settings..."
+echo "Uninstalling toru-claude-agents..."
 echo ""
 
 # Remove symlinks that point to our repo
