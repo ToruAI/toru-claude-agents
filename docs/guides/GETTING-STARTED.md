@@ -1,13 +1,12 @@
 # Getting Started
 
-Your first 15 minutes with toru-claude-settings.
+First 15 minutes with toru-claude-settings.
 
 ## Prerequisites
 
-Before you start:
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed and working
-- Node.js 18+ (`node --version`)
-- A project to work in (any codebase)
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
+- Node.js 20+ (`node --version`)
+- A project to work in
 
 ## Install
 
@@ -17,7 +16,7 @@ cd toru-claude-settings
 ./install.sh
 ```
 
-You should see:
+Expected output:
 ```
 ✓ Linked agents
 ✓ Linked skills
@@ -72,19 +71,17 @@ This is a **read-only** operation. Scout never modifies files.
 
 ## Your First Dev Session
 
-Now let's use the full team. Pick a small task:
-
 ```
 /dev-cycle add a health check endpoint to the API
 ```
 
-What happens:
+The workflow:
 1. **Discovery** - Scout explores relevant code
-2. **Planning** - Garry creates a plan, asks for your approval
+2. **Planning** - Garry creates a plan, asks for approval
 3. **Building** - Bob implements, writes tests
 4. **QA** - Tests run, lint checks
-5. **Security** - Sentinel audits (if enabled)
-6. **Done** - Ready for your review
+5. **Security** - Sentinel audits
+6. **Done** - Ready for review
 
 The session persists. If you close Claude Code and come back:
 ```
@@ -94,23 +91,21 @@ It resumes where you left off.
 
 ## Understanding the Agents
 
-You don't invoke agents directly most of the time. Skills do it for you:
+Skills invoke agents for you:
 
-| When you run... | These agents work |
-|-----------------|-------------------|
+| Skill | Agents |
+|-------|--------|
 | `/scout` | Scout |
 | `/dev-cycle` | Scout → Garry → Bob → Sentinel |
 | `/dev-security` | Sentinel |
-| `/dev-qa` | Bob (runs tests/lint) |
+| `/dev-qa` | Bob |
 
-But you CAN talk to agents directly:
+Direct invocation also works:
 ```
 Have Bob review this function for edge cases
 Ask Sentinel to audit the auth middleware
 Let Garry prioritize these 5 tasks
 ```
-
-Claude will spawn the right agent.
 
 ## The Memory System (megg)
 
@@ -133,14 +128,12 @@ What do you know about this project from megg?
 ## Common Workflows
 
 ### Full Autonomous Mode
-When you have a clear spec and want to walk away:
 ```
 /dev-full-auto implement user authentication with JWT
 ```
-Claude builds, tests, secures, documents. You come back to working software.
+Builds, tests, secures, documents. You review working code.
 
 ### Interactive Dev Session
-When you want to stay involved:
 ```
 /dev-cycle add dark mode support to the settings page
 ```
@@ -190,7 +183,7 @@ ls ~/.claude/agents/
 ```
 
 ### Git push is blocked
-This is intentional. The hook prevents accidental pushes. You push manually:
+Intentional. You push manually:
 ```bash
 git push origin your-branch
 ```

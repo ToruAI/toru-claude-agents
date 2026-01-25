@@ -4,12 +4,12 @@
 
 **What is this?** A configuration package that gives Claude Code a team of specialized agents, development workflows, and a memory system. Instead of one generic assistant, you get specialists that collaborate, challenge each other, and ship quality work.
 
-**Who made this?** [ToruAI](https://toruai.com) - we build AI systems that think ahead. This is how we work with Claude Code internally, now open source.
+**Who made this?** [ToruAI](https://toruai.com). This is how we work with Claude Code internally, now open source.
 
 ## Quick Start
 
 ```bash
-# Requires: Claude Code installed, Node.js 18+
+# Requires: Claude Code installed, Node.js 20+
 git clone https://github.com/toruai/toru-claude-settings.git
 cd toru-claude-settings
 ./install.sh
@@ -19,8 +19,6 @@ cd toru-claude-settings
 ```
 /scout what does this codebase do?
 ```
-
-Scout will explore and report back. That's your first agent working for you.
 
 **Start a dev session:**
 ```
@@ -87,7 +85,7 @@ Seven agents, each with a role. Claude Code spawns them as subagents when needed
 ## Requirements
 
 - **Claude Code** - [Install first](https://docs.anthropic.com/en/docs/claude-code)
-- **Node.js 18+** - for megg memory system
+- **Node.js 20+** - for megg memory system
 - **jq** (optional) - for git push protection hook (`brew install jq`)
 
 ## What the Installer Does

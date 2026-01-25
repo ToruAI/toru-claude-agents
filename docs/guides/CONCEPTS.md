@@ -1,64 +1,55 @@
 # Concepts
 
-Understanding how the pieces fit together.
-
 ## Agents
 
-**What are they?**
-Agents are specialized AI personas with defined roles, personalities, and capabilities. They're implemented as Claude Code subagents - separate Claude instances spawned for specific tasks.
+Specialized AI personas with defined roles and capabilities. Implemented as Claude Code subagents - separate Claude instances spawned for specific tasks.
 
-**How do they work?**
-When you ask Claude to "have Bob review this code", Claude Code:
+When you ask Claude to "have Bob review this code":
 1. Reads `~/.claude/agents/bob.md`
 2. Spawns a subagent with Bob's instructions
 3. Bob works on the task
 4. Returns results to the main conversation
 
-**Why different models?**
-Each agent uses a model suited to their job:
+### Model Selection
 
 | Model | Speed | Cost | Best For |
 |-------|-------|------|----------|
 | **Opus** | Slow | High | Complex reasoning, planning, security analysis |
 | **Sonnet** | Medium | Medium | General coding, balanced tasks |
 | **Haiku** | Fast | Low | Quick searches, simple operations |
-| **Inherit** | - | - | Uses whatever model the main conversation uses |
+| **Inherit** | - | - | Uses current conversation's model |
 
-Garry (planning) and Sentinel (security) use Opus because they need deep reasoning.
-Scout uses Haiku because speed matters more than depth for exploration.
-Bob uses Sonnet - balanced for iterative coding work.
+Garry (planning) and Sentinel (security) use Opus - deep reasoning required.
+Scout uses Haiku - speed over depth for exploration.
+Bob uses Sonnet - balanced for iterative coding.
 
 ## Skills
 
-**What are they?**
-Skills are predefined workflows invoked with `/command`. They're markdown files with instructions that Claude follows.
+Predefined workflows invoked with `/command`. Markdown files with instructions Claude follows.
 
-**Where do they live?**
+Location:
 ```
 ~/.claude/skills/
-├── dev-cycle/
-│   └── SKILL.md
-├── scout/
-│   └── SKILL.md
+├── dev-cycle/SKILL.md
+├── scout/SKILL.md
 └── ...
 ```
 
-**How are they different from agents?**
-- **Agents** = WHO does the work (Bob, Sentinel, Scout)
-- **Skills** = WHAT workflow to follow (/dev-cycle, /dev-security)
+### Agents vs Skills
 
-Skills often orchestrate multiple agents:
+- **Agents** = WHO (Bob, Sentinel, Scout)
+- **Skills** = WHAT workflow (/dev-cycle, /dev-security)
+
+Skills orchestrate agents:
 ```
 /dev-cycle → Scout (explore) → Garry (plan) → Bob (build) → Sentinel (audit)
 ```
 
 ## megg (Memory System)
 
-**What is it?**
-megg is a memory system that gives Claude persistent knowledge across sessions. Without it, Claude forgets everything when you close the terminal.
+Persistent knowledge across sessions. Without it, Claude forgets when you close the terminal.
 
-**How does it work?**
-megg stores knowledge in `.megg/` directories:
+Structure:
 ```
 your-project/
 ├── .megg/
@@ -67,71 +58,51 @@ your-project/
 └── src/
 ```
 
-**What's in info.md?**
-High-level project context:
-- What the project does
-- Tech stack
-- Key conventions
-- Who works on it
+**info.md** - High-level context: what the project does, tech stack, conventions.
 
-**What's in knowledge.md?**
-Accumulated learnings:
-- Decisions made ("we chose JWT over sessions because...")
+**knowledge.md** - Accumulated learnings:
+- Decisions ("we chose JWT over sessions because...")
 - Patterns ("always use absolute paths in hooks")
-- Gotchas ("the staging DB has a 60/min rate limit")
-- Context ("client prefers minimal dependencies")
+- Gotchas ("staging DB has 60/min rate limit")
 
-**How does it load?**
-The `SessionStart` hook runs `megg context` automatically. Claude sees all relevant `.megg/` files in the directory hierarchy.
+The `SessionStart` hook loads megg context automatically.
 
-**How do I add knowledge?**
+Add knowledge:
 ```
 /megg-learn we use Stripe for payments, webhooks go to /api/stripe
 ```
 
 ## MCP (Model Context Protocol)
 
-**What is it?**
-MCP is a protocol that lets Claude Code talk to external tools. megg exposes its functions through an MCP server.
+Protocol for Claude Code to talk to external tools. megg exposes functions through an MCP server.
 
-**Why do I need it?**
-Without the MCP server, Claude can't call megg tools:
+Without MCP, Claude can't call:
 - `mcp__megg__context` - load project context
-- `mcp__megg__learn` - save new knowledge
-- `mcp__megg__state` - session state for handoff
+- `mcp__megg__learn` - save knowledge
+- `mcp__megg__state` - session state
 
-**How do I check it's working?**
+Verify:
 ```bash
 claude mcp list
 # Should show: megg: ... ✓ Connected
 ```
 
-Inside Claude Code:
-```
-/mcp
-# Shows all connected MCP servers
-```
-
 ## Hooks
 
-**What are they?**
-Hooks are shell commands that run automatically at certain points:
+Shell commands that run at specific points.
 
-| Hook | When It Runs | What It Does |
-|------|--------------|--------------|
+| Hook | Trigger | Action |
+|------|---------|--------|
 | `SessionStart` | Claude Code starts | Loads megg context |
-| `PreToolUse` | Before any Bash command | Blocks `git push` |
+| `PreToolUse` | Before Bash commands | Blocks `git push` |
 
-**Where are they configured?**
-`~/.claude/settings.json`
+Configuration: `~/.claude/settings.json`
 
-**Why block git push?**
-Safety. Claude commits locally but YOU decide when to push. Prevents accidental pushes to main, force pushes, or pushing broken code.
+Git push blocked for safety - Claude commits locally, you push when ready.
 
 ## The Ralph Loop
 
-**What is it?**
-A development philosophy: iterate until **machine-verifiable** completion.
+Iterate until **machine-verifiable** completion.
 
 ```
 ┌──────────────────────────────┐
@@ -141,40 +112,36 @@ A development philosophy: iterate until **machine-verifiable** completion.
 └──────────────────────────────┘
 ```
 
-**Why "machine-verifiable"?**
-"Feels done" is subjective. These are objective:
+Exit conditions are objective:
 - Tests pass (exit code 0)
 - Lint clean (exit code 0)
 - Build works (exit code 0)
-- Security audit clean (0 critical/high issues)
+- Security audit clean (0 critical/high)
 
-**How does it work in practice?**
+The loop:
 1. Bob writes code
-2. Bob runs tests
-3. Tests fail? Bob reads errors, fixes, runs again
-4. Tests pass? Move to lint
-5. Lint fails? Fix, run again
-6. All green? Done.
-
-No human needed in the loop until review.
+2. Runs tests
+3. Fail? Read errors, fix, run again
+4. Pass? Move to lint
+5. Repeat until all green
 
 ## Filesystem as Memory
 
-**The principle:**
-Git commits, test results, build logs - they persist on disk. Claude reads them. This means:
+Git commits, test results, build logs persist on disk. Claude reads them.
+
+Benefits:
 - Unlimited context (not limited to conversation window)
 - Resumable sessions (close terminal, come back, continue)
 - Auditable work (git log shows what happened)
 
-**In practice:**
 ```
 /dev-cycle add feature X
 # ... Claude works, commits locally ...
-# ... You close the terminal ...
+# ... close terminal ...
 
 # Next day:
 /dev-cycle
-# Claude reads git log, sees where it left off, continues
+# Reads git log, resumes where it left off
 ```
 
 ## Directory Structure
@@ -183,13 +150,7 @@ After install:
 ```
 ~/.claude/
 ├── agents/           # Symlinks to agent definitions
-│   ├── bob.md
-│   ├── garry.md
-│   └── ...
 ├── skills/           # Symlinks to skill definitions
-│   ├── dev-cycle/
-│   ├── scout/
-│   └── ...
 ├── docs/             # Claude Code reference docs
 ├── settings.json     # Hooks configuration
 └── CLAUDE.md         # Global instructions
@@ -198,11 +159,10 @@ After install:
 Your project:
 ```
 your-project/
-├── .megg/            # Project memory (you create this)
+├── .megg/            # Project memory
 │   ├── info.md
 │   └── knowledge.md
-├── src/
-└── ...
+└── src/
 ```
 
 ## Summary
@@ -214,4 +174,4 @@ your-project/
 | **megg** | Persistent memory across sessions |
 | **MCP** | Protocol connecting Claude to megg tools |
 | **Hooks** | Auto-run commands (load context, block push) |
-| **Ralph Loop** | Iterate until tests pass, not until "feels done" |
+| **Ralph Loop** | Iterate until tests pass, not "feels done" |
