@@ -132,14 +132,22 @@ What do you know about this project from megg?
 
 ## Common Workflows
 
+### Full Autonomous Mode
+When you have a clear spec and want to walk away:
+```
+/dev-full-auto implement user authentication with JWT
+```
+Claude builds, tests, secures, documents. You come back to working software.
+
+### Interactive Dev Session
+When you want to stay involved:
+```
+/dev-cycle add dark mode support to the settings page
+```
+
 ### Bug Fix
 ```
 /dev-cycle fix the login timeout issue reported in #123
-```
-
-### New Feature
-```
-/dev-cycle add dark mode support to the settings page
 ```
 
 ### Code Review

@@ -51,12 +51,17 @@ Seven agents, each with a role. Claude Code spawns them as subagents when needed
 ## The Dev Workflow
 
 ```
-/dev-cycle      →  Start or resume development session
+/dev-full-auto  →  Fully autonomous: spec in, working software out
+/dev-cycle      →  Start or resume development session (interactive)
 /dev-qa         →  Run tests, lint, types, build
 /dev-security   →  Sentinel security audit
 /dev-rc         →  Release candidate - final gate before merge
 /dev-finish     →  Commit, PR, capture learnings
 ```
+
+**Full auto vs dev-cycle:**
+- `/dev-full-auto` - Give me a spec, walk away. I build, test, secure, document. You review working code.
+- `/dev-cycle` - Interactive. I plan, you approve. Good for learning or sensitive work.
 
 **The loop**: Build → Check → Pass? → Done. If not, fix and repeat. Exit conditions are objective (tests pass, lint clean, security audit green) - not "feels done."
 
@@ -64,7 +69,8 @@ Seven agents, each with a role. Claude Code spawns them as subagents when needed
 
 | Skill | What It Does |
 |-------|--------------|
-| `/dev-cycle` | Start/resume dev sessions with planning and iteration |
+| `/dev-full-auto` | Autonomous mode: spec in, production-ready software out |
+| `/dev-cycle` | Interactive dev sessions with planning and iteration |
 | `/dev-qa` | Run tests, lint, type checks, build verification |
 | `/dev-security` | Security audit with Sentinel |
 | `/dev-rc` | Release candidate checks before merge |
