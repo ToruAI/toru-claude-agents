@@ -1,41 +1,61 @@
 ---
 name: cc-docs
-description: Read Claude Code documentation to learn about features, capabilities, hooks, skills, MCP, subagents, and how to use Claude Code effectively.
+description: Look up how Claude Code itself works — hooks, skills, subagents, MCP, plugins, settings — from the official docs, so answers come from the current spec instead of memory.
 ---
 
 # Claude Code Documentation
 
-When invoked, read the Claude Code documentation to answer questions or learn about capabilities.
-
-## Documentation Location
-
-Main index: `~/.claude/docs/claude-code-ai-docs.md`
-Full docs: `~/.claude/docs/claude-code/`
+Answer questions about Claude Code from the **official documentation**, fetched at the
+moment you need it. Do not answer from memory: this product ships changes weekly, and a
+confidently wrong answer about a hook event or a manifest field costs more than a fetch.
 
 ## How to Use
 
-1. First read `~/.claude/docs/claude-code-ai-docs.md` for overview and structure
-2. Then read specific docs based on the question:
-   - Skills: `~/.claude/docs/claude-code/build/skills.md`
-   - Hooks: `~/.claude/docs/claude-code/build/hooks-guide.md`, `~/.claude/docs/claude-code/reference/hooks.md`
-   - Subagents: `~/.claude/docs/claude-code/build/sub-agents.md`
-   - MCP: `~/.claude/docs/claude-code/build/mcp.md`
-   - Plugins: `~/.claude/docs/claude-code/build/plugins.md`, `~/.claude/docs/claude-code/reference/plugins-reference.md`
-   - Slash commands: `~/.claude/docs/claude-code/reference/slash-commands.md`
-   - Settings: `~/.claude/docs/claude-code/configuration/settings.md`
+Fetch the page that covers the question with `WebFetch`. Start from the overview only if
+you need to find your way around; otherwise go straight to the relevant page.
+
+| Topic | URL |
+|-------|-----|
+| Overview / index | `https://code.claude.com/docs/en/overview` |
+| Skills | `https://code.claude.com/docs/en/skills` |
+| Hooks — guide | `https://code.claude.com/docs/en/hooks-guide` |
+| Hooks — full reference | `https://code.claude.com/docs/en/hooks` |
+| Subagents | `https://code.claude.com/docs/en/sub-agents` |
+| MCP | `https://code.claude.com/docs/en/mcp` |
+| Plugins — guide | `https://code.claude.com/docs/en/plugins` |
+| Plugins — reference | `https://code.claude.com/docs/en/plugins-reference` |
+| Plugin marketplaces | `https://code.claude.com/docs/en/plugin-marketplaces` |
+| Slash commands | `https://code.claude.com/docs/en/slash-commands` |
+| Settings | `https://code.claude.com/docs/en/settings` |
+| CLI reference | `https://code.claude.com/docs/en/cli-reference` |
+
+If a URL 404s, the docs have been reorganised — fetch the overview and follow its
+navigation rather than guessing a new path.
+
+**Verify against the live CLI where you can.** For anything about plugins, hooks or
+settings, the installed binary is a second source of truth and it cannot be out of date:
+
+```bash
+claude plugin validate <path>    # what the schema actually accepts, warnings included
+claude plugin --help             # current subcommands
+claude --help                    # flags
+```
+
+When the docs and the CLI disagree, trust the CLI and say so in your answer.
 
 ## When to Use
 
-- User asks "how do I..." about Claude Code features
-- User wants to create skills, hooks, subagents, or plugins
-- User asks about Claude Code capabilities
-- User needs help with MCP configuration
+- Someone asks "how do I…" about a Claude Code feature
+- You are about to write a hook, skill, subagent, plugin manifest or settings block
+- You need to check whether a field, event or flag actually exists
+- Something behaves differently than expected and you need the spec, not a guess
 
-## Updating Docs
+## Offline
 
-To refresh documentation from the official source:
-```bash
-cd ~/.claude/docs && python3 ../scripts/scrape_claude_code_docs.py
-```
+`WebFetch` needs network access. With none, say that you are answering from memory and
+that the spec should be re-checked — do not present a remembered field list as current.
 
-Or reinstall from the toru-claude-agents repo.
+If you want a local copy for offline work, `scripts/scrape_claude_code_docs.py` in this
+repo mirrors the docs into `docs/claude-code/` for personal use. That mirror is
+deliberately not committed or shipped: it is Anthropic's content, and a stale local copy
+is exactly how wrong answers get confident.

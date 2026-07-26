@@ -9,3 +9,12 @@ venv/
 
 # Backups
 *.backup.*
+
+# Scraped upstream Claude Code documentation — kept locally for offline reading,
+# never committed: it is Anthropic's content, not ours to redistribute.
+# Refresh with scripts/scrape_claude_code_docs.py
+docs/claude-code/
+docs/claude-code-ai-docs.md
+
+# Rendered by install.sh (absolute paths baked in)
+config/.settings.rendered.json
