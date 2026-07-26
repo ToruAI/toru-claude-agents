@@ -5,9 +5,34 @@ set -e
 # Pulls latest changes and syncs symlinks
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CLAUDE_DIR="$HOME/.claude"
 
-echo "Updating toru-claude-agents..."
+# --local mirrors install.sh, so a project-local install can be updated in place
+# instead of silently creating a global one.
+CLAUDE_DIR="$HOME/.claude"
+SCOPE="global"
+for arg in "$@"; do
+    case "$arg" in
+        --local)  CLAUDE_DIR="$(pwd)/.claude"; SCOPE="local" ;;
+        --global) CLAUDE_DIR="$HOME/.claude";  SCOPE="global" ;;
+        -h|--help)
+            echo "Usage: ./update.sh [--local|--global]"
+            echo "  --global  update ~/.claude (default)"
+            echo "  --local   update ./.claude in the current directory"
+            exit 0 ;;
+        *)
+            echo "Unknown option: $arg" >&2
+            echo "Usage: ./update.sh [--local|--global]" >&2
+            exit 1 ;;
+    esac
+done
+
+if [ "$SCOPE" = "global" ] && [ ! -d "$CLAUDE_DIR/agents" ] && [ -d "$(pwd)/.claude/agents" ]; then
+    echo "Note: no global install found, but ./.claude looks like a local one."
+    echo "      Run './update.sh --local' to update that instead."
+    echo ""
+fi
+
+echo "Updating toru-claude-agents ($SCOPE: $CLAUDE_DIR)..."
 echo ""
 
 # Pull latest changes
@@ -109,3 +134,15 @@ echo "Currently installed:"
 echo "  - $agent_count agents"
 echo "  - $skill_count skills"
 echo ""
+
+# Hooks are copied, not symlinked, so a pull can leave them stale. Say so rather
+# than overwriting a file the user may have edited.
+if [ -f "$CLAUDE_DIR/settings.json" ] && [ ! -L "$CLAUDE_DIR/settings.json" ]; then
+    if ! diff -q "$SCRIPT_DIR/config/settings.json" "$CLAUDE_DIR/settings.json" >/dev/null 2>&1; then
+        echo "Note: your settings.json differs from config/settings.json in this repo."
+        echo "      That is expected if you merged the hooks into your own settings, but if the"
+        echo "      hooks changed upstream you will not have picked them up. Compare with:"
+        echo "        diff $SCRIPT_DIR/config/settings.json $CLAUDE_DIR/settings.json"
+        echo ""
+    fi
+fi
