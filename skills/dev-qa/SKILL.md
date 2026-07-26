@@ -167,8 +167,8 @@ If active dev-cycle session exists:
 
 ```markdown
 ## QA History
-- 2024-01-15 14:30: FAILED (2 test failures)
-- 2024-01-15 14:45: PASSED
+- 2026-07-15 14:30: FAILED (2 test failures)
+- 2026-07-15 14:45: PASSED
 ```
 
 ## What We Check

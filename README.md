@@ -4,7 +4,7 @@
 [![Always-on context: ~1.1k tokens](https://img.shields.io/badge/always--on%20context-~1.1k%20tokens-brightgreen)](#what-it-costs-you)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**A dev workflow for [Claude Code](https://code.claude.com/docs/en/overview) that won't call your work done until tests, lint and a security audit all exit zero.** Seven specialists run it. Install is two commands.
+**A dev workflow for [Claude Code](https://code.claude.com/docs/en/overview) that won't call your work done until your tests, linter and build exit zero — and won't call it mergeable until a security audit passes.** Seven specialists run it. Install is two commands.
 
 Built by [ToruAI](https://toruai.com) — this is how we work with Claude Code, packaged as we actually use it.
 
