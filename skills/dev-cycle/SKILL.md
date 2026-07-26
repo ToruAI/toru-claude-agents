@@ -1,6 +1,6 @@
 ---
 name: dev-cycle
-description: Start or resume a development session. Use when beginning feature work, implementing changes, or continuing previous work. Orchestrates discovery, planning, review, and build phases with Bob and Garry.
+description: Run a feature end to end — scout the code, plan it, build it, and keep a session file so a closed terminal doesn't lose the thread.
 ---
 
 # Dev Cycle - Development Session Manager
@@ -72,7 +72,7 @@ Ask these questions in order:
 - [ ] Task 3 - pending
 
 ## Blockers
-{Any blockers encountered - stop and ask Tako}
+{Any blockers encountered - stop and ask the user}
 
 ## Batched Questions
 {Easy questions to ask after build is done}
@@ -89,13 +89,13 @@ Ask these questions in order:
 ```
 Delegate to Scout: "Explore [area relevant to task].
 Find: where things live, how they work, existing patterns.
-Questions: [specific unknowns from Tako's description]"
+Questions: [specific unknowns from the user's description]"
 ```
 
 Scout returns: What exists, how it works, options, unknowns.
 
 **2. Discovery Discussion:**
-- Review Scout's findings with Tako
+- Review Scout's findings with the user
 - Clarify edge cases
 - Discuss options and tradeoffs
 - Make decisions on approach
@@ -107,7 +107,7 @@ Scout returns: What exists, how it works, options, unknowns.
 **Skip Scout when:**
 - Small/trivial task
 - You already know the codebase well
-- Tako says "just do it"
+- The user says "just do it"
 
 ### Planning Phase
 - Create task list with phases
@@ -118,10 +118,10 @@ Scout returns: What exists, how it works, options, unknowns.
 - **Exit**: "Ready for your review?"
 
 ### Review Phase
-- Present plan summary to Tako
-- Tako reviews and adjusts
+- Present plan summary to the user
+- The user reviews and adjusts
 - Final approval to build
-- **Exit**: Tako says "go" or "approved" or similar
+- **Exit**: The user says "go" or "approved" or similar
 
 ### Build Phase
 Orchestrated execution:
@@ -139,7 +139,7 @@ Orchestrated execution:
 
 4. I review output:
    └─ Problems? → Tell agents to fix
-   └─ Blocker? → STOP, update session, ask Tako
+   └─ Blocker? → STOP, update session, ask the user
    └─ Easy question? → Add to "Batched Questions" section
 
 5. Update session file with progress
@@ -187,7 +187,7 @@ For small tasks (single feature, few files):
 - Collapse Discovery + Planning into one conversation
 - Still ask about branch
 - Still create session file (for learning capture)
-- Can skip formal Review phase if Tako says "just do it"
+- Can skip formal Review phase if the user says "just do it"
 
 ## Integration
 
@@ -206,7 +206,7 @@ For small tasks (single feature, few files):
 
 ## Commands in Session
 
-While in an active dev-cycle, Tako can say:
+While in an active dev-cycle, the user can say:
 - "continue" - Resume where we left off
 - "skip to build" - Jump to build phase
 - "pause" - Save state, stop for now

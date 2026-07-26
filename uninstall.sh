@@ -5,7 +5,7 @@ set -e
 # Removes installation and optionally restores from backup
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VERSION="1.0.0"
+VERSION="1.1.0"
 
 # Defaults
 TARGET_DIR=""

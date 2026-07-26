@@ -1,6 +1,6 @@
 ---
 name: megg-learn
-description: Capture a learning to megg knowledge
+description: Save a project fact, decision or gotcha so your next session already knows it.
 user-invocable: true
 arguments:
   - name: what

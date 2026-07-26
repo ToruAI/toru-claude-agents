@@ -1,6 +1,6 @@
 ---
 name: dev-rc
-description: Release candidate preparation. Final checks before merge - QA, security, review, changelog. The last gate before shipping.
+description: The last gate before merge — QA, security audit, review and changelog, with objective pass conditions.
 ---
 
 # Dev RC - Release Candidate
@@ -33,7 +33,7 @@ git log --oneline -5
 git diff main...HEAD --stat
 ```
 
-Show Tako:
+Show the user:
 ```
 Release Candidate Check
 
@@ -81,7 +81,7 @@ Give me a go/no-go."
 
 ### 5. Changelog Entry
 
-Ask Tako:
+Ask the user:
 ```
 Generate changelog entry?
 

@@ -1,0 +1,51 @@
+{
+  "name": "toru-claude-agents",
+  "displayName": "Toru Claude Agents",
+  "version": "1.1.0",
+  "description": "A dev pipeline for Claude Code that will not call work done until tests, lint and a security audit all exit zero. Seven specialists run it, for ~1.1k tokens of always-on context.",
+  "author": {
+    "name": "ToruAI",
+    "url": "https://toruai.com"
+  },
+  "homepage": "https://github.com/ToruAI/toru-claude-agents",
+  "repository": "https://github.com/ToruAI/toru-claude-agents",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents",
+    "skills",
+    "multi-agent",
+    "workflow-automation",
+    "developer-tools",
+    "code-review",
+    "security-audit",
+    "memory",
+    "spec-driven-development"
+  ],
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx -y megg@1.1.0 context --json || { echo 'toru-claude-agents: project memory unavailable (megg could not run) — skills still work, you lose cross-session memory' >&2; echo '{}'; }",
+            "timeout": 30,
+            "statusMessage": "Loading project memory..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/push-guard.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

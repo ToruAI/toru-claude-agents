@@ -1,13 +1,14 @@
 ---
 name: claude-code-mastery
-description: Master Claude Code capabilities - subagents, skills, hooks, MCP. Use when optimizing workflows, creating automation, or improving how agents work.
+description: Design better agents, skills and hooks for Claude Code, checking the current spec instead of guessing at fields.
 ---
 
 # Claude Code Mastery - Building Better AI Systems
 
-Access Claude Code documentation at `~/.claude/docs/claude-code/` or via the `cc-docs` skill.
+Use the `cc-docs` skill to read the official Claude Code documentation before you design
+anything against it — the spec moves, and this file is a map, not a substitute for it.
 
-Use this knowledge to continuously improve how we work.
+Use this knowledge to continuously improve how you work.
 
 ## Core Capabilities
 
@@ -142,17 +143,17 @@ description: Use proactively when [specific trigger]. Handles [specific task].
 
 ## Documentation Reference
 
-Key files in `~/.claude/docs/claude-code/`:
+Fetch these with the `cc-docs` skill rather than trusting a remembered field list:
 
-| Topic | File |
-|-------|------|
-| Subagents | `build/sub-agents.md` |
-| Skills | `build/skills.md` |
-| Hooks | `build/hooks-guide.md` |
-| MCP | `build/mcp.md` |
-| Headless mode | `build/headless.md` |
-| Settings | `configuration/settings.md` |
-| CLI Reference | `reference/cli-reference.md` |
+| Topic | URL |
+|-------|-----|
+| Subagents | `https://code.claude.com/docs/en/sub-agents` |
+| Skills | `https://code.claude.com/docs/en/skills` |
+| Hooks | `https://code.claude.com/docs/en/hooks-guide` |
+| MCP | `https://code.claude.com/docs/en/mcp` |
+| Headless mode | `https://code.claude.com/docs/en/headless` |
+| Settings | `https://code.claude.com/docs/en/settings` |
+| CLI reference | `https://code.claude.com/docs/en/cli-reference` |
 
 ## Self-Improvement Checklist
 

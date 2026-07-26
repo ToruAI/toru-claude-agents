@@ -5,7 +5,7 @@ set -e
 # Respectful installation with user consent
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VERSION="1.0.0"
+VERSION="1.1.0"
 
 # Defaults
 INSTALL_MODE="global"  # global or local
@@ -134,6 +134,11 @@ info() {
     echo -e "  $1"
 }
 
+# Print error
+error() {
+    echo -e "  ${RED}✗${NC} $1" >&2
+}
+
 # Count items
 count_items() {
     local dir="$1"
@@ -164,12 +169,15 @@ show_plan() {
         [ -d "$skill" ] && echo "    - $(basename "$skill")"
     done
     echo ""
-    echo "  DOCS:"
-    echo "    - Claude Code documentation"
     echo ""
     echo "  CONFIG:"
-    echo "    - CLAUDE.md (git commit instructions)"
-    echo "    - settings.json (session hooks)"
+    echo "    - toru-claude-agents.md (our conventions; your CLAUDE.md is NOT replaced)"
+    echo "    - settings.json (session hooks - only if you do not already have one)"
+    echo ""
+    echo -e "${BOLD}What gets replaced:${NC}"
+    echo "    - an agent or skill of yours with the same name as one of ours"
+    echo "    - nothing else: your CLAUDE.md, settings.json, docs/ and scripts/ are left alone"
+    echo "    - a timestamped backup is taken first, to $CLAUDE_DIR/.backups/"
 
     if [ "$MINIMAL" = false ]; then
         echo ""
@@ -222,7 +230,10 @@ create_backup() {
     # Backup everything that exists
     for item in agents skills docs scripts CLAUDE.md settings.json; do
         if [ -e "$CLAUDE_DIR/$item" ]; then
-            cp -RL "$CLAUDE_DIR/$item" "$BACKUP_DIR/$item" 2>/dev/null || true
+            if ! cp -RL "$CLAUDE_DIR/$item" "$BACKUP_DIR/$item" 2>/dev/null; then
+                error "Backup of $item failed - aborting rather than changing anything"
+                exit 1
+            fi
             ok "Backed up $item"
         fi
     done
@@ -263,22 +274,6 @@ symlink_contents() {
     ok "Linked $name"
 }
 
-# Symlink a directory
-symlink_dir() {
-    local src="$1"
-    local dst="$2"
-    local name="$3"
-
-    if [ "$DRY_RUN" = true ]; then
-        info "Would link $name: $src -> $dst"
-        return 0
-    fi
-
-    rm -rf "$dst" 2>/dev/null || true
-    ln -s "$src" "$dst"
-    ok "Linked $name"
-}
-
 # Copy config file
 copy_config() {
     local src="$1"
@@ -315,22 +310,46 @@ install_core() {
 
     symlink_contents "$SCRIPT_DIR/agents" "$CLAUDE_DIR/agents" "agents"
     symlink_contents "$SCRIPT_DIR/skills" "$CLAUDE_DIR/skills" "skills"
-    symlink_dir "$SCRIPT_DIR/docs" "$CLAUDE_DIR/docs" "docs"
-    symlink_dir "$SCRIPT_DIR/scripts" "$CLAUDE_DIR/scripts" "scripts"
+    # Deliberately NOT symlinking docs/ or scripts/ into $CLAUDE_DIR: doing so meant
+    # rm -rf'ing whatever the user kept there, and nothing needs them — /cc-docs reads
+    # the official documentation over the network.
 }
 
 # Install config files
 install_config() {
     section "Installing configuration..."
 
-    copy_config "$SCRIPT_DIR/config/CLAUDE.md" "$CLAUDE_DIR/CLAUDE.md" "CLAUDE.md"
+    # Never overwrite ~/.claude/CLAUDE.md — it is the most personal file in a Claude Code
+    # install. Ship ours alongside it and let the user opt in with an @import.
+    copy_config "$SCRIPT_DIR/config/CLAUDE.md" "$CLAUDE_DIR/toru-claude-agents.md" "toru-claude-agents.md"
+    if [ "$DRY_RUN" != true ]; then
+        if [ -f "$CLAUDE_DIR/CLAUDE.md" ] && ! grep -q "toru-claude-agents.md" "$CLAUDE_DIR/CLAUDE.md" 2>/dev/null; then
+            info "Your CLAUDE.md was left untouched. To adopt our conventions, add this line to it:"
+            info "  @toru-claude-agents.md"
+        elif [ ! -f "$CLAUDE_DIR/CLAUDE.md" ]; then
+            printf '@toru-claude-agents.md\n' > "$CLAUDE_DIR/CLAUDE.md"
+            ok "Created CLAUDE.md importing toru-claude-agents.md"
+        fi
+    fi
+
+    # config/settings.json ships a __TCA_ROOT__ placeholder so the push-guard hook can
+    # point at this clone; the plugin route uses ${CLAUDE_PLUGIN_ROOT} for the same script.
+    local rendered_settings="$SCRIPT_DIR/config/.settings.rendered.json"
+    if [ "$DRY_RUN" != true ]; then
+        sed "s|__TCA_ROOT__|$SCRIPT_DIR|g" "$SCRIPT_DIR/config/settings.json" > "$rendered_settings"
+    fi
 
     if [ -f "$CLAUDE_DIR/settings.json" ] && [ ! -L "$CLAUDE_DIR/settings.json" ]; then
         warn "Existing settings.json found - not overwriting"
-        info "Our hooks are in: $SCRIPT_DIR/config/settings.json"
-        info "Merge manually if you want megg context loading and git push protection"
+        warn "So you will NOT get the push guard or memory loading until you merge them yourself"
+        if [ "$DRY_RUN" = true ]; then
+            info "Hooks to merge: $SCRIPT_DIR/config/settings.json (paths resolved on real run)"
+        else
+            info "Hooks to merge (paths already resolved): $rendered_settings"
+        fi
+        info "See 'The Two Session Hooks' in the README for what each one does"
     else
-        copy_config "$SCRIPT_DIR/config/settings.json" "$CLAUDE_DIR/settings.json" "settings.json"
+        copy_config "$rendered_settings" "$CLAUDE_DIR/settings.json" "settings.json"
     fi
 }
 

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "megg": {
+      "command": "npx",
+      "args": ["-y", "megg@1.1.0", "mcp"]
+    }
+  }
+}
