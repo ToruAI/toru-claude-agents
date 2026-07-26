@@ -5,9 +5,9 @@ description: Close out a session — summarise what changed, capture what was le
 
 # Dev Finish - Quality Gate & Close
 
-Complete a dev-cycle session: Code Review → Fix Issues → Commit → PR → Learn → Archive
+Complete a dev-cycle session: QA Gate → Code Review → Fix Issues → Commit → PR → Learn → Archive
 
-**Key principle**: We ship quality. Bob and Garry review before we close. Arlo joins when data/analytics are involved.
+**Key principle**: We ship quality. The project's own checks must exit 0 first, then Bob and Garry review before we close. Arlo joins when data/analytics are involved.
 
 ## Agent Roles in Review
 
@@ -56,9 +56,35 @@ Present summary to the user:
 - Lines added/removed
 - Diff saved to: `{path}`
 
-### 3. Code Review (Quality Gate)
+### 3. QA Gate (objective, runs first)
 
-**This is critical. We don't ship without review.**
+**Run the checks before any opinion.** Use the dev-qa skill: the project's own tests, linter, type checker and build. Pass = exit code 0. Not "looks fine" — zero.
+
+If anything exits non-zero:
+
+```
+QA gate failed:
+- tests: exit 1 (2 failures)
+- lint: exit 0
+- build: exit 0
+
+Options:
+1. Fix now (Bob fixes, then the gate runs again)
+2. Fix manually, then run /dev-finish again
+3. Abandon this session
+```
+
+This skill does not offer to commit while the gate is red. If the user wants to ship a
+red build anyway, they can commit by hand — that is their call to make, not this
+skill's to offer.
+
+If the project has no tests or checks, say so explicitly ("QA gate: nothing to run —
+no test suite found") and record `Review Status: no-checks` in the session file.
+Loop until the gate is green, then move to review.
+
+### 4. Code Review
+
+**Checks prove it runs. Review checks it's right.**
 
 #### Step 1: Bob Reviews Code Quality
 
@@ -123,7 +149,7 @@ Validate:
 - Is this ready to ship?"
 ```
 
-### 4. Address Review Findings
+### 5. Address Review Findings
 
 If CRITICAL or WARNING issues found:
 ```
@@ -138,20 +164,19 @@ WARNING:
 
 Options:
 1. Fix issues now (Bob will fix, then re-review)
-2. Fix issues manually, then run /finish-dev again
-3. Ship anyway (not recommended)
-4. Abandon this session
+2. Fix issues manually, then run /dev-finish again
+3. Abandon this session
 ```
 
 If "Fix issues now":
 - Bob fixes each issue
-- Re-run review on the new diff
+- Re-run the QA gate and review on the new diff
 - Loop until clean
 
 If review passes:
-- "Code review passed. Ready to commit."
+- "QA gate green, code review passed. Ready to commit."
 
-### 5. Commit Question
+### 6. Commit Question
 
 Ask the user:
 ```
@@ -170,7 +195,7 @@ If committing:
 - NO Co-Authored-By lines (no AI attribution in commits)
 - Use conventional commit format
 
-### 6. Pull Request Question
+### 7. Pull Request Question
 
 Ask the user:
 ```
@@ -210,7 +235,7 @@ PR body template:
 Dev cycle session: {session-file}
 ```
 
-### 7. Learning Extraction
+### 8. Learning Extraction
 
 Analyze the session:
 1. Read the session file (discoveries, decisions, blockers)
@@ -246,7 +271,7 @@ mcp__megg__learn with:
 - path: Project path for project-specific, or home for global
 ```
 
-### 8. Archive Session
+### 9. Archive Session
 
 Move session to completed:
 ```bash
@@ -260,7 +285,7 @@ Update session file with completion metadata:
 - **Final Branch**: {branch-name}
 - **Commits**: {commit hashes or "uncommitted"}
 - **PR**: {PR URL or "none"}
-- **Review Status**: passed | passed-with-warnings | skipped
+- **Review Status**: passed | passed-with-warnings | no-checks | skipped
 - **Learnings Captured**: {count}
 - **Final Status**: completed | partial | abandoned
 
@@ -281,7 +306,7 @@ rm ~/.claude/dev-cycles/reviews/${PROJECT}--${BRANCH}--*.diff
 rm ~/.claude/dev-cycles/reviews/${PROJECT}--${BRANCH}--*.stat
 ```
 
-### 9. Final Summary
+### 10. Final Summary
 
 Present to the user:
 ```
@@ -292,6 +317,7 @@ Summary:
 - Duration: {start} to {end}
 - Branch: {branch}
 - Changes: {files changed}, {lines added/removed}
+- QA gate: {green (all exit 0) / no-checks}
 - Review: {passed/passed-with-warnings}
 - Commits: {commit info}
 - PR: {PR URL or "not created"}
@@ -299,17 +325,6 @@ Summary:
 
 Session archived to ~/.claude/dev-cycles/completed/
 ```
-
-**Once, on a cycle that actually went well**, add a single closing line — then never
-again in that project:
-
-```
-If this earned its keep, a star is the only signal we get that it's worth maintaining:
-https://github.com/ToruAI/toru-claude-agents
-```
-
-Skip it if the cycle ended partial or abandoned, if the user seemed frustrated, or if
-you have already shown it in this project. Asking twice is worse than never asking.
 
 ## Edge Cases
 
@@ -327,7 +342,7 @@ If review finds architectural problems:
 
 ### No Changes Made
 If git shows no changes:
-- Skip code review (nothing to review)
+- Skip the QA gate and code review (nothing to check)
 - Skip commit/PR questions
 - Still capture learnings (discovery learnings are valuable)
 - Archive normally
@@ -345,15 +360,19 @@ gh pr view --web  # Show existing PR
 ```
 Me: Found active dev-cycle: "User authentication with JWT"
 
-    Session started: 2024-01-15 10:00
+    Session started: 2026-07-15 10:00
     Branch: feat/add-user-auth
     Tasks: 5/5 done
 
     Saving diff for review...
     - 8 files changed, 342 insertions, 12 deletions
-    - Diff saved to: ~/.claude/dev-cycles/reviews/myapp--feat-add-user-auth--20240115-143000.diff
+    - Diff saved to: ~/.claude/dev-cycles/reviews/myapp--feat-add-user-auth--20260715-143000.diff
 
-    Starting code review...
+    Running QA gate...
+    - tests: exit 0 (42 passed)
+    - lint: exit 0
+    - build: exit 0
+    QA gate green. Starting code review...
 
 [Bob reviews]
 
@@ -377,16 +396,15 @@ Me: Code review found 1 warning:
 
     Options:
     1. Fix now
-    2. Fix manually, re-run /finish-dev
-    3. Ship anyway
-    4. Abandon
+    2. Fix manually, re-run /dev-finish
+    3. Abandon
 
 User: 1
 
 [Bob fixes, re-reviews]
 
-Me: Fix applied. Re-reviewing...
-    Review passed. Ready to commit.
+Me: Fix applied. Re-running gate and review...
+    QA gate green, review passed. Ready to commit.
 
     Commit options?
     1. Single commit, my message
@@ -436,6 +454,8 @@ Me: Creating PR...
 ```
 
 ## Integration
+
+**With dev-qa**: The QA gate in step 3 — the project's own checks, pass = exit 0
 
 **With megg**: Use `mcp__megg__learn` for learning capture
 

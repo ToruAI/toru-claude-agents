@@ -211,7 +211,7 @@ While in an active dev-cycle, the user can say:
 - "skip to build" - Jump to build phase
 - "pause" - Save state, stop for now
 - "blocked on X" - Log blocker
-- "/finish-dev" - Complete the cycle
+- "/dev-finish" - Complete the cycle
 
 ## Example Session Start
 

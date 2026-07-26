@@ -6,6 +6,18 @@ The version number lives in `.claude-plugin/plugin.json` and is stamped on `main
 
 ## [Unreleased]
 
+### Changed
+- **`/dev-finish` now runs the QA gate before review**: the project's own tests, linter and build must exit 0 (via dev-qa) before Bob and Garry even look at the diff, and the skill no longer offers to commit while the gate is red — "ship anyway" is gone; a red build can only be committed by hand, deliberately. This makes the README's headline literally true on the interactive path, not just in `dev-full-auto`.
+- README headline now states precisely which gate runs where: tests/lint/build at `/dev-finish`, security audit at `/dev-rc` before merge.
+- Sentinel and Arlo lost their scripted catchphrases and theatrical self-descriptions; the review behavior stays, the cosplay goes.
+
+### Removed
+- The one-time star request at the end of `/dev-finish`. A growth ask has no place inside someone's work session, however politely worded.
+
+### Fixed
+- Three references to `/finish-dev`, a command that doesn't exist (the skill is `/dev-finish`).
+- Example dates said 2024.
+
 ## [1.1.0] - 2026-07-26
 
 ### Added
