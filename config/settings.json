@@ -6,8 +6,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "npx megg context --json 2>/dev/null || echo '{}'",
-            "timeout": 15
+            "command": "npx -y megg@1.1.0 context --json || { echo 'toru-claude-agents: project memory unavailable (megg could not run) — skills still work, you lose cross-session memory' >&2; echo '{}'; }",
+            "timeout": 30
           }
         ]
       }
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.command // \"\"' | grep -qE '^git\\s+push|\\s+git\\s+push|&&\\s*git\\s+push|;\\s*git\\s+push' && { echo 'BLOCKED: git push is not allowed. Please ask the user to push manually.' >&2; exit 2; } || exit 0"
+            "command": "sh __TCA_ROOT__/hooks/push-guard.sh"
           }
         ]
       }

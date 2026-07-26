@@ -1,7 +1,8 @@
 {
   "name": "toru-claude-agents",
-  "version": "1.0.0",
-  "description": "A team of 7 AI specialists for Claude Code — strategy, development, security, sales, design, data, research — plus a dev workflow that only calls work done when tests, lint and a security audit actually pass.",
+  "displayName": "Toru Claude Agents",
+  "version": "1.1.0",
+  "description": "A dev pipeline for Claude Code that will not call work done until tests, lint and a security audit all exit zero. Seven specialists run it, for ~1.1k tokens of always-on context.",
   "author": {
     "name": "ToruAI",
     "url": "https://toruai.com"
@@ -28,8 +29,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "npx megg context --json 2>/dev/null || echo '{}'",
-            "timeout": 15,
+            "command": "npx -y megg@1.1.0 context --json || { echo 'toru-claude-agents: project memory unavailable (megg could not run) — skills still work, you lose cross-session memory' >&2; echo '{}'; }",
+            "timeout": 30,
             "statusMessage": "Loading project memory..."
           }
         ]
@@ -41,7 +42,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.command // \"\"' | grep -qE '^git\\s+push|\\s+git\\s+push|&&\\s*git\\s+push|;\\s*git\\s+push' && { echo 'BLOCKED: git push is not allowed. Please ask the user to push manually.' >&2; exit 2; } || exit 0"
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/push-guard.sh\""
           }
         ]
       }

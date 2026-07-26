@@ -1,0 +1,21 @@
+BLOCK	git push
+BLOCK	git push origin main
+BLOCK	git -C /repo push
+BLOCK	git -c user.name=x push
+BLOCK	git --git-dir=/r/.git push
+BLOCK	npm test && git push
+BLOCK	(git push)
+BLOCK	cmd |git push
+BLOCK	git push --force
+BLOCK	sudo git push
+BLOCK	git   push
+BLOCK	git push;
+ALLOW	git push --dry-run
+ALLOW	git commit -m "fix the git push hook"
+ALLOW	echo 'remember to git push later'
+ALLOW	cat docs.md # mentions git push
+ALLOW	git status
+ALLOW	git commit -m "msg"
+ALLOW	grep -r "git push" .
+ALLOW	git pull
+ALLOW	git remote -v
