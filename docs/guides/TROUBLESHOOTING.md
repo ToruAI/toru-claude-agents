@@ -51,7 +51,16 @@ ls ~/.claude/skills/
 
 ### "Agent not found" or "Unknown agent"
 
-**Check:**
+**Plugin route — check what the plugin actually registered:**
+```bash
+claude plugin details toru-claude-agents
+# Should list Agents (7) and Skills (14)
+```
+If the plugin isn't listed at all, `claude plugin list` and reinstall with
+`/plugin install toru-claude-agents@toru-claude-agents`. Newly installed
+components need a restart of Claude Code to appear.
+
+**Installer route — check the symlinks:**
 ```bash
 ls -la ~/.claude/agents/
 # Should show symlinks pointing to toru-claude-agents/agents/

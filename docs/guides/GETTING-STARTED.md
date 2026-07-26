@@ -10,8 +10,24 @@ First 15 minutes with toru-claude-agents.
 
 ## Install
 
+Inside Claude Code:
+
+```
+/plugin marketplace add ToruAI/toru-claude-agents
+/plugin install toru-claude-agents@toru-claude-agents
+```
+
+Then add the memory server once, in your shell:
+
 ```bash
-git clone https://github.com/toruai/toru-claude-agents.git
+claude mcp add --transport stdio --scope user megg -- npx megg mcp
+```
+
+<details>
+<summary>Alternative: installer with symlinks into <code>~/.claude/</code></summary>
+
+```bash
+git clone https://github.com/ToruAI/toru-claude-agents.git
 cd toru-claude-agents
 ./install.sh
 ```
@@ -25,10 +41,9 @@ Expected output:
 Installation complete!
 ```
 
-If megg MCP fails, run manually:
-```bash
-claude mcp add --transport stdio --scope user megg -- npx megg mcp
-```
+If megg MCP fails, run it manually with the `claude mcp add` command above.
+
+</details>
 
 ## Verify It Works
 

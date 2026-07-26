@@ -1,6 +1,6 @@
 # Toru Claude Agents
 
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-Compatible-blue)](https://docs.anthropic.com/en/docs/claude-code)
+[![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-blue)](#quick-start)
 [![Agents](https://img.shields.io/badge/Agents-7-green)](#the-team)
 [![Skills](https://img.shields.io/badge/Skills-14-orange)](#all-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -27,16 +27,18 @@ Each agent has a role, a personality, and expertise. They collaborate. They chal
 
 ## Quick Start
 
-```bash
-# Requires: Claude Code installed, Node.js 20+
-git clone https://github.com/toruai/toru-claude-agents.git
-cd toru-claude-agents
-./install.sh              # Global install to ~/.claude/
-./install.sh --local      # Local install to ./.claude/ (current project only)
-./install.sh --dry-run    # Preview what will happen
+Install as a Claude Code plugin - two commands, inside Claude Code:
+
+```
+/plugin marketplace add ToruAI/toru-claude-agents
+/plugin install toru-claude-agents@toru-claude-agents
 ```
 
-**Try it now** - open Claude Code in any project and type:
+That's it. The agents, skills and session hooks come along; your own `settings.json` is left alone.
+
+Cost of having it installed: **~1.2k tokens of always-on context** (the 14 skill and 7 agent descriptions). Everything else loads only when you actually invoke it. Check for yourself any time with `claude plugin details toru-claude-agents`.
+
+**Try it now** - in any project, type:
 ```
 /scout what does this codebase do?
 ```
@@ -48,19 +50,36 @@ cd toru-claude-agents
 
 Garry plans, Bob builds, Sentinel audits security. The workflow handles iteration until tests pass.
 
+<details>
+<summary><b>Prefer symlinks into <code>~/.claude/</code>? Use the installer instead.</b></summary>
+
+```bash
+git clone https://github.com/ToruAI/toru-claude-agents.git
+cd toru-claude-agents
+./install.sh              # Global install to ~/.claude/
+./install.sh --local      # Local install to ./.claude/ (current project only)
+./install.sh --dry-run    # Preview what will happen
+```
+
+The installer route is for people who want to read and edit the agents in place, or install into a single project. Use one route or the other, not both - see [How It Works](#how-it-works).
+
+</details>
+
 ## The Team
 
 Seven agents, each with a role. Claude Code spawns them as subagents when needed.
 
 | Agent | Role | What They Do | Model |
 |-------|------|--------------|-------|
-| **Garry** | Chief of Staff | Plans, delegates, sees the big picture | Opus (smartest, slowest) |
-| **Bob** | Technical Builder | Writes code, fixes bugs, ships quality | Sonnet (balanced) |
-| **Sentinel** | Security Specialist | Audits for vulnerabilities, zero BS | Opus |
-| **Scout** | Codebase Explorer | Fast reconnaissance, answers questions | Haiku (fastest, cheapest) |
-| **Arlo** | Pattern Whisperer | Finds patterns in data, validates assumptions | Inherit (uses current) |
-| **Luna** | Design Architect | Makes complexity invisible | Inherit |
-| **Maya** | Challenger Salesperson | Client communication, transforms thinking | Inherit |
+| **Garry** | Chief of Staff | Plans, delegates, sees the big picture | `opus` |
+| **Bob** | Technical Builder | Writes code, fixes bugs, ships quality | `sonnet` |
+| **Sentinel** | Security Specialist | Audits for vulnerabilities, zero BS | `opus` |
+| **Scout** | Codebase Explorer | Fast reconnaissance, answers questions | `haiku` |
+| **Arlo** | Pattern Whisperer | Finds patterns in data, validates assumptions | `inherit` |
+| **Luna** | Design Architect | Makes complexity invisible | `inherit` |
+| **Maya** | Challenger Salesperson | Client communication, transforms thinking | `inherit` |
+
+Agents use model *aliases*, so each one picks up the current generation of that tier as new models ship. `opus` for judgement, `sonnet` for building, `haiku` for fast reconnaissance, `inherit` to match whatever your main conversation is on. Change any of them in the agent's frontmatter.
 
 **How to use agents:**
 - **Automatic**: Skills like `/dev-cycle` delegate to agents internally
@@ -106,32 +125,39 @@ Seven agents, each with a role. Claude Code spawns them as subagents when needed
 ## Requirements
 
 - **Claude Code** - [Install first](https://docs.anthropic.com/en/docs/claude-code)
-- **Node.js 20+** - for megg memory system
-- **jq** (optional) - for git push protection hook (`brew install jq`)
+- **Node.js 20+** - for the megg memory system
+- **jq** - for the git push guard (`brew install jq`)
 
-## What the Installer Does
+## Two Session Hooks
 
-1. Symlinks agents, skills, docs to `~/.claude/`
-2. Copies config files (settings.json with hooks)
-3. Installs [megg](https://github.com/toruai/megg) - memory system for agents
-4. Configures megg MCP server - required for `/dev-cycle`, `/megg-*` skills
+Both install routes bring two hooks. They are the opinionated part of this package, so here is exactly what they do:
 
-If megg MCP fails to configure automatically:
+| Hook | What it does | Why |
+|------|--------------|-----|
+| `SessionStart` | Runs `npx megg context` and loads your project memory | Agents start each session knowing the project, not blank |
+| `PreToolUse` | **Blocks `git push`** and asks you to push manually | Agents commit freely; publishing stays a human decision |
+
+The push guard is deliberate - it is the one thing an agent cannot take back. If you don't want it, remove the `PreToolUse` block from `.claude-plugin/plugin.json` (plugin route) or from `~/.claude/settings.json` (installer route).
+
+## Memory: megg
+
+`/dev-cycle` and the `/megg-*` skills use [megg](https://github.com/toruai/megg) as their memory layer. The installer wires it up for you; on the plugin route, add it once:
+
 ```bash
 claude mcp add --transport stdio --scope user megg -- npx megg mcp
 ```
 
 ## How It Works
 
-The installer symlinks into `~/.claude/` (or `./.claude/` with `--local`). A timestamped backup is created before any changes. Your local repo stays intact - update with:
+**Plugin route** - Claude Code reads `agents/`, `skills/` and the hooks straight from the plugin. Nothing is written into `~/.claude/`, so your own settings and skills are untouched. Update with `/plugin update`.
+
+**Installer route** - symlinks into `~/.claude/` (or `./.claude/` with `--local`) and copies `config/settings.json`. A timestamped backup is taken before any change, and an existing `settings.json` is never overwritten. Your clone stays editable - update with:
 
 ```bash
 ./update.sh  # pulls changes, cleans stale symlinks, adds new items
 ```
 
-**Hooks** (in settings.json):
-- **SessionStart**: Auto-loads megg context every session
-- **PreToolUse**: Blocks accidental `git push` - you push when ready
+Pick one route. Running both means the same agents are registered twice.
 
 ## The Philosophy
 
@@ -141,6 +167,12 @@ The installer symlinks into `~/.claude/` (or `./.claude/` with `--local`). A tim
 
 ## Uninstall
 
+Plugin route:
+```
+/plugin uninstall toru-claude-agents
+```
+
+Installer route:
 ```bash
 ./uninstall.sh              # Remove symlinks, keep your modifications
 ./uninstall.sh --restore    # Remove and restore previous state from backup
@@ -155,8 +187,8 @@ The installer symlinks into `~/.claude/` (or `./.claude/` with `--local`). A tim
 
 ## License
 
-MIT
+[MIT](LICENSE)
 
 ---
 
-Built by [ToruAI](https://toruai.com) | [Report issues](https://github.com/toruai/toru-claude-agents/issues)
+Built by [ToruAI](https://toruai.com) | [Report issues](https://github.com/ToruAI/toru-claude-agents/issues) | [Changelog](CHANGELOG.md)

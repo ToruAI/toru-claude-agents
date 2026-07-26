@@ -1,0 +1,50 @@
+{
+  "name": "toru-claude-agents",
+  "version": "1.0.0",
+  "description": "A team of 7 AI specialists for Claude Code — strategy, development, security, sales, design, data, research — plus a dev workflow that only calls work done when tests, lint and a security audit actually pass.",
+  "author": {
+    "name": "ToruAI",
+    "url": "https://toruai.com"
+  },
+  "homepage": "https://github.com/ToruAI/toru-claude-agents",
+  "repository": "https://github.com/ToruAI/toru-claude-agents",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents",
+    "skills",
+    "multi-agent",
+    "workflow-automation",
+    "developer-tools",
+    "code-review",
+    "security-audit",
+    "memory",
+    "spec-driven-development"
+  ],
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx megg context --json 2>/dev/null || echo '{}'",
+            "timeout": 15,
+            "statusMessage": "Loading project memory..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.command // \"\"' | grep -qE '^git\\s+push|\\s+git\\s+push|&&\\s*git\\s+push|;\\s*git\\s+push' && { echo 'BLOCKED: git push is not allowed. Please ask the user to push manually.' >&2; exit 2; } || exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}
