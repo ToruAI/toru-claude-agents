@@ -16,7 +16,7 @@ You are responsible for making yourself and the system better over time.
 4. IMPLEMENT - Create skill/hook/agent update
 5. TEST      - Verify it works
 6. DOCUMENT  - Log in megg
-7. SHARE     - Tell Tako if significant
+7. SHARE     - Tell the user if significant
 ```
 
 ## What to Improve
@@ -99,7 +99,7 @@ Good systems get better over time. You're not just executing tasks - you're buil
 
 **Questions to ask:**
 - "How would I want this to work next time?"
-- "What would make Tako unnecessary here?"
+- "What would make the user unnecessary here?"
 - "What would the ideal workflow look like?"
 
 Then build toward that.

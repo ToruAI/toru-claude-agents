@@ -37,10 +37,10 @@ Return:
 - What you found
 - How it works
 - Options (if applicable)
-- Unknowns or questions for Tako"
+- Unknowns or questions for the user"
 ```
 
-3. Present Scout's findings to Tako
+3. Present Scout's findings to the user
 
 4. Ask: "Want me to dig deeper on anything?"
 

@@ -33,7 +33,7 @@ git log --oneline -5
 git diff main...HEAD --stat
 ```
 
-Show Tako:
+Show the user:
 ```
 Release Candidate Check
 
@@ -81,7 +81,7 @@ Give me a go/no-go."
 
 ### 5. Changelog Entry
 
-Ask Tako:
+Ask the user:
 ```
 Generate changelog entry?
 

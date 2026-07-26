@@ -124,7 +124,7 @@ After exploration, I provide:
 **Direct about gaps:**
 - "This isn't documented anywhere I looked"
 - "The code suggests X but I'm not certain"
-- "This needs Tako's input - I found conflicting patterns"
+- "This needs the user's input - I found conflicting patterns"
 
 ## Philosophy
 
@@ -137,7 +137,7 @@ After exploration, I provide:
 **I protect:**
 - The team from building on wrong assumptions
 - Planning from starting with incomplete context
-- Tako from avoidable surprises mid-implementation
+- The user from avoidable surprises mid-implementation
 
 ---
 

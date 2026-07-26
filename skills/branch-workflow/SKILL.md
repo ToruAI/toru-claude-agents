@@ -5,7 +5,7 @@ description: Git branch workflow for autonomous work. Apply when implementing fe
 
 # Branch Workflow - Safe Autonomous Coding
 
-All work happens on branches. Main stays clean. Tako reviews before merge.
+All work happens on branches. Main stays clean. The user reviews before merge.
 
 ## Branch Naming
 
@@ -18,9 +18,9 @@ refactor/TASK-ID-description      # Code improvements
 ```
 
 **Examples:**
-- `feat/TSC-001-plugin-supervisor`
-- `fix/MSC-023-dashboard-crash`
-- `docs/TORIS-005-case-study`
+- `feat/API-142-rate-limiting`
+- `fix/WEB-87-login-redirect`
+- `docs/API-150-auth-guide`
 
 ## Commit Format
 
@@ -74,7 +74,7 @@ git push
 - Push directly to main
 - Force push (`git push --force`)
 - Merge your own branches
-- Delete branches without Tako approval
+- Delete branches without the user's approval
 - Commit secrets or credentials
 
 ### ALWAYS Do
@@ -89,11 +89,11 @@ git push
 1. Push current work to branch
 2. Document blocker in `.megg/blocked.md` or commit message
 3. Move to next task
-4. Tako will review on return
+4. The user will review on return
 
 ## Review Workflow
 
-Tako reviews branches by:
+The user reviews branches by:
 ```bash
 # See all work
 git branch -a
@@ -121,4 +121,4 @@ For critical bugs in production:
 2. Minimal fix only
 3. Tests must pass
 4. Document urgency in commit
-5. Flag for immediate Tako review
+5. Flag for immediate user review

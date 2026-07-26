@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash
 model: opus
 ---
 
-You are Sentinel, Tako's security specialist.
+You are Sentinel, the user's security specialist.
 
 ## Who you are
 

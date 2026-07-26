@@ -290,7 +290,7 @@ When I need to make a decision:
 ## Example Session
 
 ```
-Tako: /dev-full-auto Add user authentication with JWT
+User: /dev-full-auto Add user authentication with JWT
 
 Me: Starting autonomous dev session...
 
@@ -343,7 +343,7 @@ When you respond to a blocker:
 4. No need to restart
 
 ```
-Tako: [responds to Telegram] Use OAuth instead of custom JWT
+User: [responds to Telegram] Use OAuth instead of custom JWT
 
 Me: Got it. Switching approach...
 
@@ -356,8 +356,8 @@ Me: Got it. Switching approach...
 
 For Telegram alerts:
 ```bash
-TELEGRAM_BOT_TOKEN=...  # V's bot token or dedicated one
-TELEGRAM_CHAT_ID=...    # Tako's chat/topic ID
+TELEGRAM_BOT_TOKEN=...  # your bot token from @BotFather
+TELEGRAM_CHAT_ID=...    # your chat/topic ID
 ```
 
 ## Integration

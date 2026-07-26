@@ -51,7 +51,7 @@ git diff main...HEAD > ~/.claude/dev-cycles/reviews/${PROJECT}--${BRANCH}--${TIM
 git diff main...HEAD --stat > ~/.claude/dev-cycles/reviews/${PROJECT}--${BRANCH}--${TIMESTAMP}.stat
 ```
 
-Present summary to Tako:
+Present summary to the user:
 - Files changed
 - Lines added/removed
 - Diff saved to: `{path}`
@@ -153,7 +153,7 @@ If review passes:
 
 ### 5. Commit Question
 
-Ask Tako:
+Ask the user:
 ```
 Ready to commit these changes?
 
@@ -167,12 +167,12 @@ Options:
 
 If committing:
 - Follow commit conventions from branch-workflow
-- NO Co-Authored-By lines (per Tako's rules)
+- NO Co-Authored-By lines (no AI attribution in commits)
 - Use conventional commit format
 
 ### 6. Pull Request Question
 
-Ask Tako:
+Ask the user:
 ```
 Create a Pull Request?
 
@@ -218,7 +218,7 @@ Analyze the session:
 3. Review findings from Bob/Garry
 4. Consider what went well/poorly
 
-Ask Tako:
+Ask the user:
 ```
 Let's capture what we learned. I noticed:
 
@@ -283,7 +283,7 @@ rm ~/.claude/dev-cycles/reviews/${PROJECT}--${BRANCH}--*.stat
 
 ### 9. Final Summary
 
-Present to Tako:
+Present to the user:
 ```
 Dev cycle complete!
 
@@ -310,7 +310,7 @@ If not all tasks done:
 
 ### Review Finds Major Issues
 If review finds architectural problems:
-- Stop and discuss with Tako
+- Stop and discuss with the user
 - May need to revisit the plan
 - Option to abandon and start fresh
 
