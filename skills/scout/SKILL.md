@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Explore codebase or research a question. Delegates to Scout agent for fast, thorough exploration.
+description: Map unfamiliar code or research an approach before planning, read-only and fast.
 user-invocable: true
 arguments:
   - name: question

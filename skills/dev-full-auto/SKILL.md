@@ -1,6 +1,6 @@
 ---
 name: dev-full-auto
-description: Fully autonomous development mode. Spec in, production-ready software out. Claude makes decisions, uses agents, commits locally. Only stops for hard blockers.
+description: Hand over a spec and walk away — plans, builds, tests and audits on its own, stopping only at a real blocker.
 ---
 
 # Dev Full Auto - Autonomous Development

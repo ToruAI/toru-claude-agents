@@ -1,6 +1,6 @@
 ---
 name: dev-cycle
-description: Start or resume a development session. Use when beginning feature work, implementing changes, or continuing previous work. Orchestrates discovery, planning, review, and build phases with Bob and Garry.
+description: Run a feature end to end — scout the code, plan it, build it, and keep a session file so a closed terminal doesn't lose the thread.
 ---
 
 # Dev Cycle - Development Session Manager

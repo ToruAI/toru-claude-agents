@@ -1,6 +1,6 @@
 ---
 name: dev-rc
-description: Release candidate preparation. Final checks before merge - QA, security, review, changelog. The last gate before shipping.
+description: The last gate before merge — QA, security audit, review and changelog, with objective pass conditions.
 ---
 
 # Dev RC - Release Candidate

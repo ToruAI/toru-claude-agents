@@ -1,6 +1,6 @@
 ---
 name: self-improvement
-description: Continuously improve AI workflows and capabilities. Use when reflecting on process, identifying friction, or after completing significant work.
+description: Turn friction you just hit into a concrete change to the workflow, so the same problem doesn't recur.
 ---
 
 # Self-Improvement Protocol

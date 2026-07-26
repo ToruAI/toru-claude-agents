@@ -16,7 +16,7 @@ sudo npm install -g megg
 
 ### "claude: command not found"
 
-1. Install Claude Code: https://docs.anthropic.com/en/docs/claude-code
+1. Install Claude Code: https://code.claude.com/docs/en/overview
 2. Restart terminal
 3. Verify: `which claude`
 
@@ -41,9 +41,18 @@ node --version  # Should be 20+
 
 ### Skills don't appear when typing "/"
 
-Restart Claude Code.
+Restart Claude Code — newly installed components only load on start.
 
-**Verify:**
+**Plugin route:**
+```bash
+claude plugin list      # is it there, and does Status say enabled?
+claude plugin details toru-claude-agents    # should list Skills (14), Agents (7)
+```
+If `plugin list` shows `✘ disabled`, run `/plugin enable toru-claude-agents`. Note that
+`plugin details` reports a *disabled* plugin as "not found" — that is not a broken install.
+Plugin skills appear in the `/` menu namespaced, as `toru-claude-agents:dev-cycle`.
+
+**Installer route:**
 ```bash
 ls ~/.claude/skills/
 # Should show: dev-cycle, scout, dev-qa, etc.
@@ -116,7 +125,13 @@ git push origin your-branch
 ```
 
 **To disable (not recommended):**
-Edit `~/.claude/settings.json` and remove the PreToolUse hook.
+On the installer route, remove the `PreToolUse` block from `~/.claude/settings.json`. On the
+plugin route a single hook can't be removed from an installed plugin — either
+`/plugin disable toru-claude-agents`, or switch to the installer route where the hook is in
+your own settings.
+
+**If it blocks every Bash command** with "jq is not installed": that's deliberate — the guard
+fails closed rather than pretending to protect you. `brew install jq` (or `apt install jq`).
 
 ## Session Issues
 
@@ -132,22 +147,20 @@ ls ~/.claude/dev-cycles/active/
 /megg-state
 ```
 
-**Start fresh:**
-```
-/dev-cycle --new
-```
+**Start fresh:** run `/dev-cycle` and answer "start new" when it asks, or delete the active
+session file from `~/.claude/dev-cycles/active/`.
 
 ### Claude forgot project context
 
-**Verify SessionStart hook:**
+**Verify the SessionStart hook is there:**
 ```bash
-cat ~/.claude/settings.json | grep -A5 SessionStart
+# plugin route
+claude plugin details toru-claude-agents   # should list Hooks (2)
+# installer route
+grep -A5 SessionStart ~/.claude/settings.json
 ```
-
-Should show:
-```json
-"command": "npx megg context --json 2>/dev/null || echo '{}'"
-```
+If megg can't run, the hook now says so on stderr instead of failing silently — look for
+"project memory unavailable" at session start.
 
 **Manual load:**
 ```
@@ -172,12 +185,8 @@ Large knowledge files slow loading.
 wc -l .megg/knowledge.md
 ```
 
-**Cleanup:**
-```
-/megg-maintain
-```
-
-Or manually edit `.megg/knowledge.md` to remove stale entries.
+**Cleanup:** edit `.megg/knowledge.md` and remove stale entries — it is a plain markdown
+file, and shrinking it is the whole fix.
 
 ## Update Issues
 
@@ -215,10 +224,10 @@ Debug the megg MCP connection
 ```
 
 **Report bugs:**
-https://github.com/toruai/toru-claude-agents/issues
+https://github.com/ToruAI/toru-claude-agents/issues
 
 Include:
 - Your OS and Node.js version
 - Output of `claude mcp list`
-- Output of `ls ~/.claude/`
+- Output of `claude plugin list` (plugin route) or `ls ~/.claude/` (installer route)
 - The error message

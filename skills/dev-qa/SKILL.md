@@ -1,6 +1,6 @@
 ---
 name: dev-qa
-description: Run QA checks on current work. Tests, linting, type checking, build verification. Use during or after development to catch issues early.
+description: Run the project's own tests, linter, type checker and build, and report what actually failed.
 ---
 
 # Dev QA - Quality Assurance Checks

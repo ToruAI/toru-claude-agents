@@ -1,6 +1,6 @@
 ---
 name: megg-state
-description: Manage session state for cross-session handoff
+description: Hand off an unfinished session to the next one — what's done, what's next, what's blocked.
 user-invocable: true
 arguments:
   - name: action

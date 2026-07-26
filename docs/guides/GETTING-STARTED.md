@@ -4,8 +4,9 @@ First 15 minutes with toru-claude-agents.
 
 ## Prerequisites
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
-- Node.js 20+ (`node --version`)
+- [Claude Code](https://code.claude.com/docs/en/overview) installed
+- `jq` — required by the push guard (`brew install jq`)
+- Node.js 20+ (`node --version`) — only if you want cross-session memory
 - A project to work in
 
 ## Install
@@ -17,11 +18,9 @@ Inside Claude Code:
 /plugin install toru-claude-agents@toru-claude-agents
 ```
 
-Then add the memory server once, in your shell:
-
-```bash
-claude mcp add --transport stdio --scope user megg -- npx megg mcp
-```
+Then **restart Claude Code**. That's it — the memory server is declared in the plugin, so it
+wires itself up. (Optional, and if you'd rather register it yourself:
+`claude mcp add --transport stdio --scope user megg -- npx megg mcp`.)
 
 <details>
 <summary>Alternative: installer with symlinks into <code>~/.claude/</code></summary>
@@ -32,16 +31,13 @@ cd toru-claude-agents
 ./install.sh
 ```
 
-Expected output:
-```
-✓ Linked agents
-✓ Linked skills
-✓ megg is installed
-✓ megg MCP server configured
-Installation complete!
-```
+It is interactive: it prints the exact plan, asks you to confirm, then asks separately about
+installing megg and registering the MCP server (**both of those default to no** — pressing
+Enter declines). It ends with `Installation complete!`.
 
-If megg MCP fails, run it manually with the `claude mcp add` command above.
+Run `./install.sh --dry-run` first. The installer replaces your `~/.claude/CLAUDE.md` and
+symlinks over `~/.claude/docs/` and `~/.claude/scripts/` — recoverable from the backup it
+takes, but worth seeing before it happens. Details in the README.
 
 </details>
 
@@ -54,13 +50,15 @@ cd ~/your-project
 claude
 ```
 
-Type `/` and you should see new skills appear:
+**Restart Claude Code first** — new components only load on start.
+
+Then type `/` and you should see the skills appear. On the plugin route they are namespaced,
+so look for `toru-claude-agents:dev-cycle`; you can still type the short `/dev-cycle` unless
+something else on your machine claims that name.
 - `/dev-cycle`
 - `/scout`
 - `/dev-qa`
 - etc.
-
-If you don't see them, restart Claude Code.
 
 ## Your First Agent: Scout
 
@@ -126,7 +124,9 @@ Let Garry prioritize these 5 tasks
 
 megg gives Claude persistent memory across sessions.
 
-**It loads automatically** on every session start (via the SessionStart hook).
+**It loads automatically** on every session start (via the SessionStart hook). If megg isn't
+installed, you'll see a "project memory unavailable" note at session start — everything else
+still works, you just don't get memory across sessions.
 
 **To save something important:**
 ```
@@ -191,11 +191,18 @@ claude mcp add --transport stdio --scope user megg -- npx megg mcp
 ```
 
 ### "Agent not found" errors
-Make sure install completed. Check:
+Check what actually registered:
 ```bash
+# plugin route
+claude plugin details toru-claude-agents
+# Should list Agents (7) and Skills (14)
+
+# installer route
 ls ~/.claude/agents/
 # Should show: arlo.md bob.md garry.md luna.md maya.md scout.md sentinel.md
 ```
+Referring to an agent explicitly? On the plugin route the name is namespaced:
+`subagent_type: "toru-claude-agents:bob"`.
 
 ### Git push is blocked
 Intentional. You push manually:
@@ -205,13 +212,14 @@ git push origin your-branch
 
 ## Next Steps
 
-- Read about each agent in `agents/*.md`
-- Explore skills in `skills/*/SKILL.md`
+- Read the agents: [agents/](https://github.com/ToruAI/toru-claude-agents/tree/main/agents)
+- Read the skills: [skills/](https://github.com/ToruAI/toru-claude-agents/tree/main/skills)
+  (or, on the installer route, `agents/*.md` and `skills/*/SKILL.md` in your clone)
 - Set up project memory: `cd your-project && npx megg init`
 - Check [CONCEPTS.md](./CONCEPTS.md) for deeper understanding
 
 ## Getting Help
 
-- [Report issues](https://github.com/toruai/toru-claude-agents/issues)
+- [Report issues](https://github.com/ToruAI/toru-claude-agents/issues)
 - Ask Claude: "How do I use /dev-cycle?"
 - Run `/cc-docs` to search Claude Code documentation

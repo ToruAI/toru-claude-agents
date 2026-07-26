@@ -1,11 +1,18 @@
 # Concepts
 
+> **Where things live depends on how you installed.** On the **plugin route** the agents,
+> skills and hooks stay inside the plugin (under `~/.claude/plugins/`) and nothing is added
+> to your own `~/.claude/` config — `claude plugin details toru-claude-agents` is how you
+> inspect them. On the **installer route** they are symlinked into `~/.claude/` and you can
+> read and edit them there. Paths below use the installer layout; the concepts are identical
+> either way.
+
 ## Agents
 
 Specialized AI personas with defined roles and capabilities. Implemented as Claude Code subagents - separate Claude instances spawned for specific tasks.
 
 When you ask Claude to "have Bob review this code":
-1. Reads `~/.claude/agents/bob.md`
+1. Reads Bob's definition (`agents/bob.md`, from the plugin or `~/.claude/agents/`)
 2. Spawns a subagent with Bob's instructions
 3. Bob works on the task
 4. Returns results to the main conversation
@@ -27,9 +34,9 @@ Bob uses Sonnet - balanced for iterative coding.
 
 Predefined workflows invoked with `/command`. Markdown files with instructions Claude follows.
 
-Location:
+Location — one directory per skill, either inside the plugin or under `~/.claude/skills/`:
 ```
-~/.claude/skills/
+skills/
 ├── dev-cycle/SKILL.md
 ├── scout/SKILL.md
 └── ...
@@ -96,7 +103,8 @@ Shell commands that run at specific points.
 | `SessionStart` | Claude Code starts | Loads megg context |
 | `PreToolUse` | Before Bash commands | Blocks `git push` |
 
-Configuration: `~/.claude/settings.json`
+Configuration: the plugin's `plugin.json` (plugin route) or your `~/.claude/settings.json`
+(installer route). The push guard is a script — `hooks/push-guard.sh`, with tests next to it.
 
 Git push blocked for safety - Claude commits locally, you push when ready.
 
@@ -146,14 +154,23 @@ Benefits:
 
 ## Directory Structure
 
-After install:
+**Plugin route** — everything stays in the plugin's own directory; your config is untouched:
+```
+~/.claude/plugins/cache/toru-claude-agents/…/
+├── agents/           # 7 agent definitions
+├── skills/           # 14 skills
+└── .claude-plugin/   # manifest: hooks + MCP server
+```
+Inspect it with `claude plugin details toru-claude-agents`. Don't edit files in there — a
+`/plugin update` replaces them.
+
+**Installer route** — symlinked into your config, editable in place:
 ```
 ~/.claude/
 ├── agents/           # Symlinks to agent definitions
 ├── skills/           # Symlinks to skill definitions
-├── docs/             # Claude Code reference docs
-├── settings.json     # Hooks configuration
-└── CLAUDE.md         # Global instructions
+├── settings.json     # Hooks configuration (only if you had none)
+└── CLAUDE.md         # Global instructions (replaced by the installer)
 ```
 
 Your project:

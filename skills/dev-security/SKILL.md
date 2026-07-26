@@ -1,6 +1,6 @@
 ---
 name: dev-security
-description: Security audit with Sentinel. Checks for vulnerabilities, secrets, dependencies, and security best practices. Use before shipping or when working on auth/crypto/sensitive areas.
+description: Audit the code for vulnerabilities, leaked secrets and risky dependencies before it ships.
 ---
 
 # Dev Security - Security Audit

@@ -1,6 +1,6 @@
 ---
 name: openspec-workflow
-description: Use OpenSpec for specification-driven development. Apply when planning features, implementing changes, or managing project deliverables.
+description: Write the spec before the code, then check the built thing against it — so agents build what was agreed, not what they invented.
 ---
 
 # OpenSpec Workflow - Specification-Driven Development

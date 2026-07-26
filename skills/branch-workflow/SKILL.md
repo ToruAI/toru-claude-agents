@@ -1,6 +1,6 @@
 ---
 name: branch-workflow
-description: Git branch workflow for autonomous work. Apply when implementing features, fixes, or any code changes.
+description: Branch and commit conventions that keep an agent's work reviewable — one branch per task, main stays clean, nothing force-pushed.
 ---
 
 # Branch Workflow - Safe Autonomous Coding
