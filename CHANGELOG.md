@@ -6,6 +6,8 @@ The version number lives in `.claude-plugin/plugin.json` and is stamped on `main
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-21
+
 ### Added
 - `/define-n-solve`: take over a problem rather than a task list — define who waits and what "solved" means in one message, solve it without returning for every obstacle, and have a fresh agent check the result.
 - README points to [find-session](https://github.com/ToruGuy/find-session) for searching past conversations.
