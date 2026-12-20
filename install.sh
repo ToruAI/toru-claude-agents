@@ -401,11 +401,13 @@ configure_mcp() {
     if ! command -v claude &> /dev/null; then
         warn "claude CLI not found - skipping MCP configuration"
         info "Run this after installing Claude Code:"
-        info "  claude mcp add --transport stdio --scope user megg -- npx megg mcp"
+        info "  claude mcp add --transport stdio --scope user megg -- npx -y -p megg@1.2.0 megg-mcp"
         return 0
     fi
 
-    if claude mcp list 2>/dev/null | grep -q "^megg:"; then
+    # Ask from $HOME: run inside this repo, `claude mcp list` also shows the
+    # project-scoped .mcp.json and would wrongly report megg as configured.
+    if (cd "$HOME" && claude mcp list 2>/dev/null) | grep -q "^megg:"; then
         ok "megg MCP server already configured"
     else
         echo ""
@@ -414,9 +416,9 @@ configure_mcp() {
         echo ""
         if ask "  Configure megg MCP server?"; then
             if [ "$DRY_RUN" = true ]; then
-                info "Would run: claude mcp add --transport stdio --scope user megg -- npx megg mcp"
+                info "Would run: claude mcp add --transport stdio --scope user megg -- npx -y -p megg@1.2.0 megg-mcp"
             else
-                claude mcp add --transport stdio --scope user megg -- npx megg mcp
+                claude mcp add --transport stdio --scope user megg -- npx -y -p megg@1.2.0 megg-mcp
                 ok "megg MCP server configured"
             fi
         else

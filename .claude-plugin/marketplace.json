@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "toru-claude-agents",
-  "description": "A team of AI specialists for Claude Code: 7 agents with distinct roles, 14 skills, and a dev workflow with machine-verifiable completion. This is how ToruAI works with Claude Code internally.",
+  "description": "A team of AI specialists for Claude Code: 7 agents with distinct roles, 15 skills, and a dev workflow with machine-verifiable completion. This is how ToruAI works with Claude Code internally.",
   "owner": {
     "name": "ToruAI",
     "url": "https://toruai.com"

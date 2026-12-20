@@ -2,7 +2,7 @@
   "name": "toru-claude-agents",
   "displayName": "Toru Claude Agents",
   "version": "1.2.0",
-  "description": "A dev pipeline for Claude Code that will not call work done until tests, lint and a security audit all exit zero. Seven specialists run it, for ~1.1k tokens of always-on context.",
+  "description": "A dev pipeline for Claude Code that will not call work done until tests, lint and a security audit all exit zero. Seven specialists run it, for ~900 tokens of always-on context.",
   "author": {
     "name": "ToruAI",
     "url": "https://toruai.com"

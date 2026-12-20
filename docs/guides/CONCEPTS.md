@@ -158,7 +158,7 @@ Benefits:
 ```
 ~/.claude/plugins/cache/toru-claude-agents/…/
 ├── agents/           # 7 agent definitions
-├── skills/           # 14 skills
+├── skills/           # 15 skills
 └── .claude-plugin/   # manifest: hooks + MCP server
 ```
 Inspect it with `claude plugin details toru-claude-agents`. Don't edit files in there — a
