@@ -2,7 +2,7 @@
   "mcpServers": {
     "megg": {
       "command": "npx",
-      "args": ["-y", "megg@1.1.0", "mcp"]
+      "args": ["-y", "-p", "megg@1.2.0", "megg-mcp"]
     }
   }
 }
