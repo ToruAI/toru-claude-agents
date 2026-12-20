@@ -6,6 +6,18 @@ The version number lives in `.claude-plugin/plugin.json` and is stamped on `main
 
 ## [Unreleased]
 
+### Added
+- `/define-n-solve`: take over a problem rather than a task list — define who waits and what "solved" means in one message, solve it without returning for every obstacle, and have a fresh agent check the result.
+- README points to [find-session](https://github.com/ToruGuy/find-session) for searching past conversations.
+
+### Fixed
+- **The megg memory server never started.** Both routes ran `megg mcp`, which is not a megg command, so `mcp__megg__*` tools were missing and `/megg-learn` and `/megg-state` failed (#3). The plugin's `.mcp.json`, the installer and the guides now run the `megg-mcp` server from `megg@1.2.0`.
+- The installer skipped registering megg when run from inside the cloned repo: `claude mcp list` there also lists the repo's own `.mcp.json`, so megg looked configured. It now checks from your home directory.
+- `/megg-learn` and `/dev-finish` save entries with megg 1.2's types (`rule`, `fact`, `decision`, `process`); megg 1.2 rejects the old `pattern`, `gotcha` and `context`.
+
+### Changed
+- README no longer says this is packaged exactly as we use it today; it is the dev workflow we ran on our own projects.
+
 ## [1.2.0] - 2026-07-26
 
 ### Changed

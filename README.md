@@ -1,12 +1,12 @@
 # Toru Claude Agents
 
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-blue)](#quick-start)
-[![Always-on context: ~1.1k tokens](https://img.shields.io/badge/always--on%20context-~1.1k%20tokens-brightgreen)](#what-it-costs-you)
+[![Always-on context: ~900 tokens](https://img.shields.io/badge/always--on%20context-~900%20tokens-brightgreen)](#what-it-costs-you)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **A dev workflow for [Claude Code](https://code.claude.com/docs/en/overview) that won't call your work done until your tests, linter and build exit zero — and won't call it mergeable until a security audit passes.** Seven specialists run it. Install is two commands.
 
-Built by [ToruAI](https://toruai.com) — this is how we work with Claude Code, packaged as we actually use it.
+Built by [ToruAI](https://toruai.com), from the dev workflow we ran on our own projects.
 
 ## Quick Start
 
@@ -26,7 +26,7 @@ Then **restart Claude Code** so the new agents and skills load. That's the whole
 
 ### Three things to know before you install
 
-- **It costs ~1.1k tokens of always-on context.** Seven agent descriptions plus fourteen skill descriptions. Nothing else loads until you invoke it. Don't take our word for it — `claude plugin details toru-claude-agents` prints the measured number.
+- **It costs ~900 tokens of always-on context.** Seven agent descriptions plus fifteen skill descriptions. Nothing else loads until you invoke it. Don't take our word for it — `claude plugin details toru-claude-agents` prints the measured number.
 - **It blocks `git push`.** Agents commit as much as they like; publishing stays your decision, because it's the one thing an agent can't take back. [How to remove it](#the-two-session-hooks).
 - **These agents aren't built to agree with you.** Sentinel doesn't soften findings — "this is exploitable", not "this could potentially be a concern". Bob says so before building when the spec is contradictory. Scout reports that your premise was wrong rather than answering the question you asked. If you want an assistant that nods, install something else.
 
@@ -115,9 +115,10 @@ Models are *aliases*, so each agent picks up the current generation of its tier 
 | `/dev-rc` | Last gate before merge: QA, security, review, changelog |
 | `/dev-finish` | Close out: summarise, capture learnings, prepare the commit |
 | `/scout` | Map unfamiliar code or research an approach, read-only |
+| `/define-n-solve` | Take over a problem, not a task list: define who waits and what "solved" means, solve it without returning for every obstacle, have a fresh agent check it |
 | `/branch-workflow` | Branch and commit conventions that keep agent work reviewable |
 | `/openspec-workflow` | Write the spec first, then check the built thing against it |
-| `/megg-learn` | Save a fact, decision or gotcha so the next session knows it |
+| `/megg-learn` | Save a rule, fact, decision or process so the next session knows it |
 | `/megg-state` | Hand off an unfinished session: done, next, blocked |
 | `/cc-docs` | Look up how Claude Code works, from the current official docs |
 | `/claude-code-mastery` | Design better agents, skills and hooks |
@@ -125,7 +126,7 @@ Models are *aliases*, so each agent picks up the current generation of its tier 
 
 ## What it costs you
 
-**~1.1k tokens of always-on context** — the 7 agent and 14 skill descriptions above, and nothing else until you invoke something. Verify with `claude plugin details toru-claude-agents`, which prints the measured number and the per-component breakdown.
+**~900 tokens of always-on context** — the 7 agent and 15 skill descriptions above, and nothing else until you invoke something. Verify with `claude plugin details toru-claude-agents`, which prints the measured number and the per-component breakdown.
 
 ## Requirements
 
@@ -156,12 +157,12 @@ The push guard is a real script ([`hooks/push-guard.sh`](hooks/push-guard.sh)) w
 
 [megg](https://github.com/ToruAI/megg) is the memory layer behind `/megg-learn`, `/megg-state` and the session-start hook. **It's optional.** Without it every skill still works — you lose cross-session memory, and `/dev-cycle` won't recall earlier decisions.
 
-On the plugin route it's declared in the plugin's `.mcp.json`, so it wires itself up — Claude Code starts it with `npx megg@1.1.0 mcp` (pinned, so you get the version this was tested against). **Don't want it?** Remove the `megg` entry from `.mcp.json` in the plugin directory, or don't install Node — the server simply fails to start and everything except cross-session memory keeps working.
+On the plugin route it's declared in the plugin's `.mcp.json`, so it wires itself up — Claude Code starts it with `npx -y -p megg@1.2.0 megg-mcp` (pinned, so you get the version this was tested against). **Don't want it?** Remove the `megg` entry from `.mcp.json` in the plugin directory, or don't install Node — the server simply fails to start and everything except cross-session memory keeps working.
 
 On the installer route, the installer offers to set it up (both prompts default to *no*, so pressing Enter declines). Either way you can register it by hand:
 
 ```bash
-claude mcp add --transport stdio --scope user megg -- npx megg mcp
+claude mcp add --transport stdio --scope user megg -- npx -y -p megg@1.2.0 megg-mcp
 ```
 
 ## How It Works
@@ -210,6 +211,10 @@ Installer route:
 - **[Getting Started](docs/guides/GETTING-STARTED.md)** - First 15 minutes walkthrough
 - **[Concepts](docs/guides/CONCEPTS.md)** - Agents, skills, megg, MCP explained
 - **[Troubleshooting](docs/guides/TROUBLESHOOTING.md)** - Common issues and fixes
+
+## Pairs well with
+
+- [find-session](https://github.com/ToruGuy/find-session) — search your past Claude Code and Codex conversations by topic or date, and read back what was decided. A separate plugin, because it is useful with or without this workflow.
 
 ## License
 

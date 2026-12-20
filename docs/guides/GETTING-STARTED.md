@@ -20,7 +20,7 @@ Inside Claude Code:
 
 Then **restart Claude Code**. That's it — the memory server is declared in the plugin, so it
 wires itself up. (Optional, and if you'd rather register it yourself:
-`claude mcp add --transport stdio --scope user megg -- npx megg mcp`.)
+`claude mcp add --transport stdio --scope user megg -- npx -y -p megg@1.2.0 megg-mcp`.)
 
 <details>
 <summary>Alternative: installer with symlinks into <code>~/.claude/</code></summary>
@@ -184,10 +184,10 @@ Restart Claude Code. Skills load on startup.
 # Check if MCP server is configured
 claude mcp list
 
-# Should show: megg: npx megg mcp - ✓ Connected
+# Should show: megg: npx -y -p megg@1.2.0 megg-mcp - ✓ Connected
 
 # If not, add it:
-claude mcp add --transport stdio --scope user megg -- npx megg mcp
+claude mcp add --transport stdio --scope user megg -- npx -y -p megg@1.2.0 megg-mcp
 ```
 
 ### "Agent not found" errors

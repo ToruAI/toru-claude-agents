@@ -265,7 +265,7 @@ For each learning, use megg:
 ```
 mcp__megg__learn with:
 - title: Short descriptive title
-- type: decision | pattern | gotcha | context
+- type: rule | fact | decision | process
 - topics: [relevant tags]
 - content: The learning in markdown
 - path: Project path for project-specific, or home for global
@@ -296,8 +296,8 @@ Update session file with completion metadata:
 {Output of git diff --stat}
 
 ## Learnings Saved
-1. [Project] "JWT refresh token pattern" - pattern
-2. [Global] "Always test auth flows in isolation" - pattern
+1. [Project] "JWT refresh token flow" - process
+2. [Global] "Always test auth flows in isolation" - rule
 ```
 
 Clean up review files:

@@ -1,6 +1,6 @@
 ---
 name: megg-learn
-description: Save a project fact, decision or gotcha so your next session already knows it.
+description: Save a project rule, fact, decision or process so your next session already knows it.
 user-invocable: true
 arguments:
   - name: what
@@ -17,10 +17,10 @@ User wants to save something to megg knowledge.
 1. If argument provided, use it as the learning content
 2. If no argument, ask: "What should we capture?"
 3. Determine the appropriate entry type:
-   - **decision**: Architectural or design choice made
-   - **pattern**: How we do things here (reusable approach)
-   - **gotcha**: Trap to avoid, something that caught us
-   - **context**: Background info, not actionable
+   - **rule**: Always/never do X (covers how we do things here and traps to avoid)
+   - **fact**: This is true about X (background, domain knowledge)
+   - **decision**: We chose X because Y
+   - **process**: How to do X, step by step
 4. Extract or ask for relevant topics (tags for categorization)
 5. Use the `mcp__megg__learn` tool to save
 
@@ -28,7 +28,7 @@ User wants to save something to megg knowledge.
 
 User: `/megg-learn always use absolute paths in hooks`
 
-→ Capture as **pattern** with topics like `hooks`, `paths`
+→ Capture as **rule** with topics like `hooks`, `paths`
 
 ## Important
 

@@ -29,7 +29,7 @@ claude mcp list | grep megg
 
 **Add manually:**
 ```bash
-claude mcp add --transport stdio --scope user megg -- npx megg mcp
+claude mcp add --transport stdio --scope user megg -- npx -y -p megg@1.2.0 megg-mcp
 ```
 
 **Still failing?** Check Node.js version:
@@ -90,12 +90,12 @@ claude mcp list
 
 Look for:
 ```
-megg: npx megg mcp - ✓ Connected
+megg: npx -y -p megg@1.2.0 megg-mcp - ✓ Connected
 ```
 
 If it shows ✗ or doesn't appear:
 ```bash
-claude mcp add --transport stdio --scope user megg -- npx megg mcp
+claude mcp add --transport stdio --scope user megg -- npx -y -p megg@1.2.0 megg-mcp
 ```
 
 Then restart Claude Code.
